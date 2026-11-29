@@ -30,7 +30,7 @@ def main():
     public += [path.relative_to(ROOT) for path in (ROOT / "tools").iterdir()
                if path.is_file() and path.suffix in {".js", ".py"}]
     public += [path.relative_to(ROOT) for path in (ROOT / "data").glob("intent*") if path.is_file()]
-    public.append(Path("output/pdf/BoloLab-pitch-draft.pdf"))
+    public.append(Path("output/pdf/BoloLab-pitch-deck.pdf"))
     for relative in public:
         copy(relative)
     print(f"Copied {len(public)} public files to {TARGET}")

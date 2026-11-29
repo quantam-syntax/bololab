@@ -90,4 +90,6 @@ For a single speaker, run `.\.venv\Scripts\python tools/prepare_real_data.py --p
 
 See [docs](docs/PROJECT_BRIEF.md) for scope, [voice and accessibility](docs/VOICE_AND_ACCESSIBILITY.md), [ML/RL decision](docs/ML_RL_DECISION.md), [submission checklist](docs/SUBMISSION_CHECKLIST.md), and [current progress](docs/PROGRESS.md).
 
+The text-readable [Round 2 pitch deck](output/pdf/BoloLab-pitch-deck.pdf) is included for review and upload. It is not a submitted deck until the team uploads it through the dashboard.
+
 No secrets are needed. This local folder is not yet a public GitHub repository, and no video, deployment, or submission is claimed.
