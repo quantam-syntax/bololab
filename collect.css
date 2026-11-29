@@ -1,0 +1,15 @@
+.collection { max-width: 820px; }
+.collection .card { margin-bottom: 1.1rem; }
+.collection a { color: #135d4d; font-weight: 700; }
+.collection-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+.collection-grid label, .collection label[for="transcript"] { display: grid; gap: .4rem; font-weight: 700; }
+.collection input[type="text"], .collection select, .collection textarea { box-sizing: border-box; width: 100%; border: 1px solid #82999c; border-radius: 12px; padding: .75rem; font: inherit; background: #fff; color: #142a35; }
+.collection textarea { resize: vertical; margin: .5rem 0; }
+.collection .checkline { display: flex; align-items: flex-start; gap: .7rem; margin: 1rem 0; line-height: 1.45; }
+.collection .checkline input { width: 1.25rem; height: 1.25rem; flex: none; }
+.collection-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.collection .task-hint { padding: .9rem 1rem; background: #e3f2ea; border-radius: 12px; font-weight: 700; }
+.collection #entries { padding-left: 1.5rem; }
+.collection #entries li { margin: .5rem 0; overflow-wrap: anywhere; }
+.collection :focus-visible { outline: 3px solid #11698a; outline-offset: 3px; }
+@media (max-width: 620px) { .collection-grid { grid-template-columns: 1fr; } .collection-actions button { min-height: 48px; } }

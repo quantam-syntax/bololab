@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoloLab interaction checks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <h1>BoloLab interaction checks</h1>
+    <p>Runs the real app in an embedded frame, then checks two saved runs, comparison, correction, ambiguity and topic switching. It does not use a microphone.</p>
+    <div id="integration-results" class="card" role="status" aria-live="polite">Loading the app…</div>
+    <p><a href="index.html">Back to lab</a> · <a href="tests.html">Physics and parser checks</a></p>
+  </main>
+  <iframe id="lab-frame" src="index.html" title="BoloLab interaction test frame" hidden></iframe>
+  <script src="integration.js"></script>
+</body>
+</html>

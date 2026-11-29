@@ -1,0 +1,100 @@
+{"text":"give the block a 3 newton shove","label":"force","language":"en","topic":"friction","template_id":"force_test_1","provenance":"team_authored_template"}
+{"text":"change applied force to 5 N","label":"force","language":"en","topic":"friction","template_id":"force_test_2","provenance":"team_authored_template"}
+{"text":"use a push of 10 newtons","label":"force","language":"en","topic":"friction","template_id":"force_test_3","provenance":"team_authored_template"}
+{"text":"put 3 N on the sliding block","label":"force","language":"en","topic":"friction","template_id":"force_test_4","provenance":"team_authored_template"}
+{"text":"लागू बल 5 न्यूटन रखो","label":"force","language":"hi","topic":"friction","template_id":"force_test_5","provenance":"team_authored_template"}
+{"text":"ब्लॉक को 10 न्यूटन से धकेलो","label":"force","language":"hi","topic":"friction","template_id":"force_test_6","provenance":"team_authored_template"}
+{"text":"धक्का बढ़ाकर 3 न्यूटन कर दो","label":"force","language":"hi","topic":"friction","template_id":"force_test_7","provenance":"team_authored_template"}
+{"text":"sliding block pe 5 newton lagao","label":"force","language":"hinglish","topic":"friction","template_id":"force_test_8","provenance":"team_authored_template"}
+{"text":"dhakka 10 N rakhna","label":"force","language":"hinglish","topic":"friction","template_id":"force_test_9","provenance":"team_authored_template"}
+{"text":"applied force 3 karna","label":"force","language":"hinglish","topic":"friction","template_id":"force_test_10","provenance":"team_authored_template"}
+{"text":"the coefficient of friction should be 0.2","label":"friction","language":"en","topic":"friction","template_id":"friction_test_1","provenance":"team_authored_template"}
+{"text":"set mu on the floor at 0.4","label":"friction","language":"en","topic":"friction","template_id":"friction_test_2","provenance":"team_authored_template"}
+{"text":"make this surface 0.6 friction","label":"friction","language":"en","topic":"friction","template_id":"friction_test_3","provenance":"team_authored_template"}
+{"text":"use roughness level 0.2","label":"friction","language":"en","topic":"friction","template_id":"friction_test_4","provenance":"team_authored_template"}
+{"text":"घर्षण का मान 0.4 होना चाहिए","label":"friction","language":"hi","topic":"friction","template_id":"friction_test_5","provenance":"team_authored_template"}
+{"text":"सतह को 0.6 घर्षण पर रखो","label":"friction","language":"hi","topic":"friction","template_id":"friction_test_6","provenance":"team_authored_template"}
+{"text":"ब्लॉक का घर्षण 0.2 सेट करो","label":"friction","language":"hi","topic":"friction","template_id":"friction_test_7","provenance":"team_authored_template"}
+{"text":"gharsan 0.4 karna","label":"friction","language":"hinglish","topic":"friction","template_id":"friction_test_8","provenance":"team_authored_template"}
+{"text":"floor ka friction 0.6 karo","label":"friction","language":"hinglish","topic":"friction","template_id":"friction_test_9","provenance":"team_authored_template"}
+{"text":"mu value 0.2 rakhna","label":"friction","language":"hinglish","topic":"friction","template_id":"friction_test_10","provenance":"team_authored_template"}
+{"text":"apply a 8 newton upward tug","label":"pull","language":"en","topic":"string","template_id":"pull_test_1","provenance":"team_authored_template"}
+{"text":"change the winch pull to 12","label":"pull","language":"en","topic":"string","template_id":"pull_test_2","provenance":"team_authored_template"}
+{"text":"pull upward at 18 N","label":"pull","language":"en","topic":"string","template_id":"pull_test_3","provenance":"team_authored_template"}
+{"text":"use 8 newtons on this rope","label":"pull","language":"en","topic":"string","template_id":"pull_test_4","provenance":"team_authored_template"}
+{"text":"डोरी को ऊपर 12 न्यूटन से खींचना","label":"pull","language":"hi","topic":"string","template_id":"pull_test_5","provenance":"team_authored_template"}
+{"text":"खींचने वाला बल 18 न्यूटन रखो","label":"pull","language":"hi","topic":"string","template_id":"pull_test_6","provenance":"team_authored_template"}
+{"text":"रस्सी की खींच 8 कर दो","label":"pull","language":"hi","topic":"string","template_id":"pull_test_7","provenance":"team_authored_template"}
+{"text":"upar wali pull 12 newton karo","label":"pull","language":"hinglish","topic":"string","template_id":"pull_test_8","provenance":"team_authored_template"}
+{"text":"rassi pe 18 N ka pull do","label":"pull","language":"hinglish","topic":"string","template_id":"pull_test_9","provenance":"team_authored_template"}
+{"text":"winch ka tension 8 rakhna","label":"pull","language":"hinglish","topic":"string","template_id":"pull_test_10","provenance":"team_authored_template"}
+{"text":"let the rope snap above 10 newtons","label":"strength","language":"en","topic":"string","template_id":"strength_test_1","provenance":"team_authored_template"}
+{"text":"give this string a 15 N limit","label":"strength","language":"en","topic":"string","template_id":"strength_test_2","provenance":"team_authored_template"}
+{"text":"raise rope durability to 20","label":"strength","language":"en","topic":"string","template_id":"strength_test_3","provenance":"team_authored_template"}
+{"text":"set maximum tension before breaking to 10","label":"strength","language":"en","topic":"string","template_id":"strength_test_4","provenance":"team_authored_template"}
+{"text":"रस्सी 15 न्यूटन पर टूटे","label":"strength","language":"hi","topic":"string","template_id":"strength_test_5","provenance":"team_authored_template"}
+{"text":"डोरी की सीमा 20 न्यूटन होना चाहिए","label":"strength","language":"hi","topic":"string","template_id":"strength_test_6","provenance":"team_authored_template"}
+{"text":"ताकत 10 न्यूटन कर दो","label":"strength","language":"hi","topic":"string","template_id":"strength_test_7","provenance":"team_authored_template"}
+{"text":"rope 15 newton tak hi jhele","label":"strength","language":"hinglish","topic":"string","template_id":"strength_test_8","provenance":"team_authored_template"}
+{"text":"string ki capacity 20 set karo","label":"strength","language":"hinglish","topic":"string","template_id":"strength_test_9","provenance":"team_authored_template"}
+{"text":"snap limit 10 N karo","label":"strength","language":"hinglish","topic":"string","template_id":"strength_test_10","provenance":"team_authored_template"}
+{"text":"change the attached mass to 1 kg","label":"mass","language":"en","topic":"spring","template_id":"mass_test_1","provenance":"team_authored_template"}
+{"text":"put a 2 kilo mass on the spring","label":"mass","language":"en","topic":"spring","template_id":"mass_test_2","provenance":"team_authored_template"}
+{"text":"use 4 kilograms for the moving block","label":"mass","language":"en","topic":"spring","template_id":"mass_test_3","provenance":"team_authored_template"}
+{"text":"make it weigh 1 kg","label":"mass","language":"en","topic":"spring","template_id":"mass_test_4","provenance":"team_authored_template"}
+{"text":"इस पिंड का द्रव्यमान 2 किलोग्राम रखो","label":"mass","language":"hi","topic":"spring","template_id":"mass_test_5","provenance":"team_authored_template"}
+{"text":"लगा हुआ वजन 4 किलो कर दो","label":"mass","language":"hi","topic":"spring","template_id":"mass_test_6","provenance":"team_authored_template"}
+{"text":"ब्लॉक 1 किलो का होना चाहिए","label":"mass","language":"hi","topic":"spring","template_id":"mass_test_7","provenance":"team_authored_template"}
+{"text":"attached mass 2 kg set karo","label":"mass","language":"hinglish","topic":"spring","template_id":"mass_test_8","provenance":"team_authored_template"}
+{"text":"spring block ka wajan 4 karo","label":"mass","language":"hinglish","topic":"spring","template_id":"mass_test_9","provenance":"team_authored_template"}
+{"text":"is block ko 1 kilo banao","label":"mass","language":"hinglish","topic":"spring","template_id":"mass_test_10","provenance":"team_authored_template"}
+{"text":"give the projectile 8 m/s at launch","label":"speed","language":"en","topic":"projectile","template_id":"speed_test_1","provenance":"team_authored_template"}
+{"text":"change takeoff velocity to 10","label":"speed","language":"en","topic":"projectile","template_id":"speed_test_2","provenance":"team_authored_template"}
+{"text":"send the ball off at 15 meters a second","label":"speed","language":"en","topic":"projectile","template_id":"speed_test_3","provenance":"team_authored_template"}
+{"text":"initial speed should be 8","label":"speed","language":"en","topic":"projectile","template_id":"speed_test_4","provenance":"team_authored_template"}
+{"text":"फेंकने की रफ्तार 10 करो","label":"speed","language":"hi","topic":"projectile","template_id":"speed_test_5","provenance":"team_authored_template"}
+{"text":"गेंद की आरंभिक गति 15 रखो","label":"speed","language":"hi","topic":"projectile","template_id":"speed_test_6","provenance":"team_authored_template"}
+{"text":"प्रक्षेप्य को 8 मीटर प्रति सेकंड दो","label":"speed","language":"hi","topic":"projectile","template_id":"speed_test_7","provenance":"team_authored_template"}
+{"text":"ball ki shuru ki speed 10 karo","label":"speed","language":"hinglish","topic":"projectile","template_id":"speed_test_8","provenance":"team_authored_template"}
+{"text":"projectile ko 15 mps pe launch karo","label":"speed","language":"hinglish","topic":"projectile","template_id":"speed_test_9","provenance":"team_authored_template"}
+{"text":"throw speed 8 rakhna","label":"speed","language":"hinglish","topic":"projectile","template_id":"speed_test_10","provenance":"team_authored_template"}
+{"text":"tilt the launch to 30 degrees","label":"angle","language":"en","topic":"projectile","template_id":"angle_test_1","provenance":"team_authored_template"}
+{"text":"use a 45 degree takeoff","label":"angle","language":"en","topic":"projectile","template_id":"angle_test_2","provenance":"team_authored_template"}
+{"text":"point the launcher 60 degrees up","label":"angle","language":"en","topic":"projectile","template_id":"angle_test_3","provenance":"team_authored_template"}
+{"text":"throw direction should be 30 degrees","label":"angle","language":"en","topic":"projectile","template_id":"angle_test_4","provenance":"team_authored_template"}
+{"text":"ऊपर की ओर 45 डिग्री का कोण रखो","label":"angle","language":"hi","topic":"projectile","template_id":"angle_test_5","provenance":"team_authored_template"}
+{"text":"लॉन्चर 60 डिग्री पर लगाओ","label":"angle","language":"hi","topic":"projectile","template_id":"angle_test_6","provenance":"team_authored_template"}
+{"text":"उड़ान का कोण 30 कर दो","label":"angle","language":"hi","topic":"projectile","template_id":"angle_test_7","provenance":"team_authored_template"}
+{"text":"launcher ko 45 degree upar karo","label":"angle","language":"hinglish","topic":"projectile","template_id":"angle_test_8","provenance":"team_authored_template"}
+{"text":"throw ka angle 60 set karo","label":"angle","language":"hinglish","topic":"projectile","template_id":"angle_test_9","provenance":"team_authored_template"}
+{"text":"30 degree ki direction mein pheko","label":"angle","language":"hinglish","topic":"projectile","template_id":"angle_test_10","provenance":"team_authored_template"}
+{"text":"make the spring harder with k equal to 4","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_test_1","provenance":"team_authored_template"}
+{"text":"set spring resistance to 8 N/m","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_test_2","provenance":"team_authored_template"}
+{"text":"let this spring have stiffness 16","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_test_3","provenance":"team_authored_template"}
+{"text":"change the coil constant to 4","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_test_4","provenance":"team_authored_template"}
+{"text":"कुंडली की कठोरता 8 रखो","label":"stiffness","language":"hi","topic":"spring","template_id":"stiffness_test_5","provenance":"team_authored_template"}
+{"text":"स्प्रिंग का k 16 कर दो","label":"stiffness","language":"hi","topic":"spring","template_id":"stiffness_test_6","provenance":"team_authored_template"}
+{"text":"लचक का स्थिरांक 4 करो","label":"stiffness","language":"hi","topic":"spring","template_id":"stiffness_test_7","provenance":"team_authored_template"}
+{"text":"coil ki stiffness 8 set karo","label":"stiffness","language":"hinglish","topic":"spring","template_id":"stiffness_test_8","provenance":"team_authored_template"}
+{"text":"spring ko 16 N per meter karo","label":"stiffness","language":"hinglish","topic":"spring","template_id":"stiffness_test_9","provenance":"team_authored_template"}
+{"text":"spring ka k 4 rakho","label":"stiffness","language":"hinglish","topic":"spring","template_id":"stiffness_test_10","provenance":"team_authored_template"}
+{"text":"pull the spring mass back 0.3 m before release","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_test_1","provenance":"team_authored_template"}
+{"text":"begin 0.5 meters from the middle","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_test_2","provenance":"team_authored_template"}
+{"text":"use a 1 m starting stretch","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_test_3","provenance":"team_authored_template"}
+{"text":"set maximum displacement to 0.3","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_test_4","provenance":"team_authored_template"}
+{"text":"बीच से 0.5 मीटर दूर शुरू करो","label":"amplitude","language":"hi","topic":"spring","template_id":"amplitude_test_5","provenance":"team_authored_template"}
+{"text":"दोलन का आयाम 1 रखो","label":"amplitude","language":"hi","topic":"spring","template_id":"amplitude_test_6","provenance":"team_authored_template"}
+{"text":"छोड़ने से पहले 0.3 मीटर खींचो","label":"amplitude","language":"hi","topic":"spring","template_id":"amplitude_test_7","provenance":"team_authored_template"}
+{"text":"mass ko center se 0.5 meter hatao","label":"amplitude","language":"hinglish","topic":"spring","template_id":"amplitude_test_8","provenance":"team_authored_template"}
+{"text":"initial stretch 1 m rakhna","label":"amplitude","language":"hinglish","topic":"spring","template_id":"amplitude_test_9","provenance":"team_authored_template"}
+{"text":"oscillation amplitude 0.3 set karo","label":"amplitude","language":"hinglish","topic":"spring","template_id":"amplitude_test_10","provenance":"team_authored_template"}
+{"text":"never set friction to 2","label":"unknown","language":"en","topic":"friction","template_id":"unknown_test_1","provenance":"team_authored_template"}
+{"text":"please leave the pull at 5","label":"unknown","language":"en","topic":"friction","template_id":"unknown_test_2","provenance":"team_authored_template"}
+{"text":"make the voltage 10","label":"unknown","language":"en","topic":"friction","template_id":"unknown_test_3","provenance":"team_authored_template"}
+{"text":"why is the answer 2","label":"unknown","language":"en","topic":"friction","template_id":"unknown_test_4","provenance":"team_authored_template"}
+{"text":"घर्षण 5 मत रखना","label":"unknown","language":"hi","topic":"friction","template_id":"unknown_test_5","provenance":"team_authored_template"}
+{"text":"चुंबकीय क्षेत्र 10 करो","label":"unknown","language":"hi","topic":"friction","template_id":"unknown_test_6","provenance":"team_authored_template"}
+{"text":"क्या दूरी 2 होगी","label":"unknown","language":"hi","topic":"friction","template_id":"unknown_test_7","provenance":"team_authored_template"}
+{"text":"friction ko 5 mat badlo","label":"unknown","language":"hinglish","topic":"friction","template_id":"unknown_test_8","provenance":"team_authored_template"}
+{"text":"voltage 10 kar do","label":"unknown","language":"hinglish","topic":"friction","template_id":"unknown_test_9","provenance":"team_authored_template"}
+{"text":"yeh 2 kyun hai","label":"unknown","language":"hinglish","topic":"friction","template_id":"unknown_test_10","provenance":"team_authored_template"}

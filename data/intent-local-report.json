@@ -1,0 +1,550 @@
+{
+  "model": "local_word_character_linear_softmax",
+  "training_examples": 210,
+  "validation_examples": 90,
+  "test_examples": 100,
+  "labels": [
+    "amplitude",
+    "angle",
+    "force",
+    "friction",
+    "mass",
+    "pull",
+    "speed",
+    "stiffness",
+    "strength",
+    "unknown"
+  ],
+  "vocabulary_size": 452,
+  "selected_threshold": 0.45,
+  "validation": {
+    "accuracy": 0.4666666666666667,
+    "macro_f1": 0.45999999999999996,
+    "valid_command_recovery": 0.4074074074074074,
+    "false_action_predictions_on_unknown": 0,
+    "per_label_f1": {
+      "amplitude": 0,
+      "angle": 1,
+      "force": 0.8,
+      "friction": 0.8,
+      "mass": 0.5,
+      "pull": 0.6666666666666666,
+      "speed": 0,
+      "stiffness": 0,
+      "strength": 0.5,
+      "unknown": 0.3333333333333333
+    },
+    "by_language": {
+      "en": {
+        "total": 30,
+        "correct": 18,
+        "accuracy": 0.6
+      },
+      "hi": {
+        "total": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      },
+      "hinglish": {
+        "total": 30,
+        "correct": 12,
+        "accuracy": 0.4
+      }
+    }
+  },
+  "test": {
+    "accuracy": 0.64,
+    "macro_f1": 0.6610323156375788,
+    "valid_command_recovery": 0.6333333333333333,
+    "false_action_predictions_on_unknown": 3,
+    "per_label_f1": {
+      "amplitude": 0.42857142857142855,
+      "angle": 0.8421052631578947,
+      "force": 0.7777777777777778,
+      "friction": 0.7,
+      "mass": 0.9090909090909091,
+      "pull": 0.6666666666666666,
+      "speed": 0.7777777777777778,
+      "stiffness": 0.5333333333333333,
+      "strength": 0.625,
+      "unknown": 0.35
+    },
+    "by_language": {
+      "en": {
+        "total": 40,
+        "correct": 25,
+        "accuracy": 0.625
+      },
+      "hi": {
+        "total": 30,
+        "correct": 20,
+        "accuracy": 0.6666666666666666
+      },
+      "hinglish": {
+        "total": 30,
+        "correct": 19,
+        "accuracy": 0.6333333333333333
+      }
+    }
+  },
+  "shipped_baseline_test": {
+    "accuracy": 0.64,
+    "macro_f1": 0.6540839208950665,
+    "valid_command_recovery": 0.6,
+    "false_action_predictions_on_unknown": 0,
+    "per_label_f1": {
+      "amplitude": 0.6666666666666666,
+      "angle": 0.8888888888888888,
+      "force": 0.7272727272727273,
+      "friction": 1,
+      "mass": 0.8421052631578947,
+      "pull": 0.7058823529411765,
+      "speed": 0.6666666666666666,
+      "stiffness": 0.46153846153846156,
+      "strength": 0.18181818181818182,
+      "unknown": 0.4
+    },
+    "by_language": {
+      "en": {
+        "total": 40,
+        "correct": 26,
+        "accuracy": 0.65
+      },
+      "hi": {
+        "total": 30,
+        "correct": 15,
+        "accuracy": 0.5
+      },
+      "hinglish": {
+        "total": 30,
+        "correct": 23,
+        "accuracy": 0.7666666666666667
+      }
+    }
+  },
+  "valid_command_recovery_gain": 0.033333333333333326,
+  "passes_app_gate": false,
+  "shipped_baseline_decisions": [
+    "force",
+    "force",
+    "force",
+    "unknown",
+    "force",
+    "unknown",
+    "force",
+    "force",
+    "force",
+    "force",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "force",
+    "pull",
+    "pull",
+    "force",
+    "pull",
+    "pull",
+    "unknown",
+    "pull",
+    "unknown",
+    "pull",
+    "force",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "force",
+    "strength",
+    "unknown",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "unknown",
+    "unknown",
+    "mass",
+    "mass",
+    "mass",
+    "unknown",
+    "speed",
+    "unknown",
+    "speed",
+    "unknown",
+    "speed",
+    "unknown",
+    "speed",
+    "unknown",
+    "speed",
+    "angle",
+    "angle",
+    "angle",
+    "angle",
+    "angle",
+    "unknown",
+    "unknown",
+    "angle",
+    "angle",
+    "angle",
+    "unknown",
+    "unknown",
+    "stiffness",
+    "unknown",
+    "stiffness",
+    "unknown",
+    "unknown",
+    "stiffness",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "amplitude",
+    "amplitude",
+    "unknown",
+    "amplitude",
+    "pull",
+    "mass",
+    "amplitude",
+    "amplitude",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown",
+    "unknown"
+  ],
+  "local_model_decisions": [
+    "force",
+    "unknown",
+    "force",
+    "force",
+    "force",
+    "force",
+    "force",
+    "force",
+    "unknown",
+    "unknown",
+    "friction",
+    "unknown",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "friction",
+    "unknown",
+    "friction",
+    "stiffness",
+    "force",
+    "unknown",
+    "unknown",
+    "strength",
+    "pull",
+    "pull",
+    "pull",
+    "pull",
+    "pull",
+    "pull",
+    "strength",
+    "strength",
+    "unknown",
+    "unknown",
+    "strength",
+    "strength",
+    "unknown",
+    "pull",
+    "strength",
+    "unknown",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "mass",
+    "speed",
+    "speed",
+    "speed",
+    "speed",
+    "angle",
+    "unknown",
+    "speed",
+    "speed",
+    "unknown",
+    "speed",
+    "angle",
+    "angle",
+    "angle",
+    "angle",
+    "angle",
+    "mass",
+    "unknown",
+    "angle",
+    "angle",
+    "angle",
+    "unknown",
+    "unknown",
+    "stiffness",
+    "unknown",
+    "unknown",
+    "stiffness",
+    "amplitude",
+    "stiffness",
+    "stiffness",
+    "unknown",
+    "mass",
+    "unknown",
+    "unknown",
+    "amplitude",
+    "amplitude",
+    "unknown",
+    "pull",
+    "unknown",
+    "speed",
+    "amplitude",
+    "friction",
+    "unknown",
+    "unknown",
+    "unknown",
+    "friction",
+    "unknown",
+    "unknown",
+    "friction",
+    "unknown",
+    "unknown"
+  ],
+  "errors": [
+    {
+      "text": "change applied force to 5 N",
+      "language": "en",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "dhakka 10 N rakhna",
+      "language": "hinglish",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "applied force 3 karna",
+      "language": "hinglish",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "set mu on the floor at 0.4",
+      "language": "en",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "gharsan 0.4 karna",
+      "language": "hinglish",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "mu value 0.2 rakhna",
+      "language": "hinglish",
+      "expected": "friction",
+      "predicted": "stiffness"
+    },
+    {
+      "text": "apply a 8 newton upward tug",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "force"
+    },
+    {
+      "text": "change the winch pull to 12",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "pull upward at 18 N",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "use 8 newtons on this rope",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "strength"
+    },
+    {
+      "text": "raise rope durability to 20",
+      "language": "en",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "set maximum tension before breaking to 10",
+      "language": "en",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "ताकत 10 न्यूटन कर दो",
+      "language": "hi",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "rope 15 newton tak hi jhele",
+      "language": "hinglish",
+      "expected": "strength",
+      "predicted": "pull"
+    },
+    {
+      "text": "snap limit 10 N karo",
+      "language": "hinglish",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "फेंकने की रफ्तार 10 करो",
+      "language": "hi",
+      "expected": "speed",
+      "predicted": "angle"
+    },
+    {
+      "text": "गेंद की आरंभिक गति 15 रखो",
+      "language": "hi",
+      "expected": "speed",
+      "predicted": "unknown"
+    },
+    {
+      "text": "projectile ko 15 mps pe launch karo",
+      "language": "hinglish",
+      "expected": "speed",
+      "predicted": "unknown"
+    },
+    {
+      "text": "लॉन्चर 60 डिग्री पर लगाओ",
+      "language": "hi",
+      "expected": "angle",
+      "predicted": "mass"
+    },
+    {
+      "text": "उड़ान का कोण 30 कर दो",
+      "language": "hi",
+      "expected": "angle",
+      "predicted": "unknown"
+    },
+    {
+      "text": "make the spring harder with k equal to 4",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "set spring resistance to 8 N/m",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "change the coil constant to 4",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "कुंडली की कठोरता 8 रखो",
+      "language": "hi",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "लचक का स्थिरांक 4 करो",
+      "language": "hi",
+      "expected": "stiffness",
+      "predicted": "amplitude"
+    },
+    {
+      "text": "spring ka k 4 rakho",
+      "language": "hinglish",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "pull the spring mass back 0.3 m before release",
+      "language": "en",
+      "expected": "amplitude",
+      "predicted": "mass"
+    },
+    {
+      "text": "begin 0.5 meters from the middle",
+      "language": "en",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "use a 1 m starting stretch",
+      "language": "en",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "दोलन का आयाम 1 रखो",
+      "language": "hi",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "छोड़ने से पहले 0.3 मीटर खींचो",
+      "language": "hi",
+      "expected": "amplitude",
+      "predicted": "pull"
+    },
+    {
+      "text": "mass ko center se 0.5 meter hatao",
+      "language": "hinglish",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "initial stretch 1 m rakhna",
+      "language": "hinglish",
+      "expected": "amplitude",
+      "predicted": "speed"
+    },
+    {
+      "text": "never set friction to 2",
+      "language": "en",
+      "expected": "unknown",
+      "predicted": "friction"
+    },
+    {
+      "text": "घर्षण 5 मत रखना",
+      "language": "hi",
+      "expected": "unknown",
+      "predicted": "friction"
+    },
+    {
+      "text": "friction ko 5 mat badlo",
+      "language": "hinglish",
+      "expected": "unknown",
+      "predicted": "friction"
+    }
+  ],
+  "limits": "Team-authored templates with numeric variants; no student speakers or real ASR transcripts."
+}

@@ -1,0 +1,10 @@
+.git
+.env
+.env.*
+output
+tools
+tmp
+node_modules
+artifacts
+.venv
+data

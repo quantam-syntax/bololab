@@ -1,0 +1,90 @@
+{"text":"apply 3 newtons of force","label":"force","language":"en","topic":"friction","template_id":"force_train_2","provenance":"team_authored_template"}
+{"text":"apply 5 newtons of force","label":"force","language":"en","topic":"friction","template_id":"force_train_2","provenance":"team_authored_template"}
+{"text":"apply 10 newtons of force","label":"force","language":"en","topic":"friction","template_id":"force_train_2","provenance":"team_authored_template"}
+{"text":"बल को 3 न्यूटन करो","label":"force","language":"hi","topic":"friction","template_id":"force_train_6","provenance":"team_authored_template"}
+{"text":"बल को 5 न्यूटन करो","label":"force","language":"hi","topic":"friction","template_id":"force_train_6","provenance":"team_authored_template"}
+{"text":"बल को 10 न्यूटन करो","label":"force","language":"hi","topic":"friction","template_id":"force_train_6","provenance":"team_authored_template"}
+{"text":"force 3 newton kar do","label":"force","language":"hinglish","topic":"friction","template_id":"force_train_9","provenance":"team_authored_template"}
+{"text":"force 5 newton kar do","label":"force","language":"hinglish","topic":"friction","template_id":"force_train_9","provenance":"team_authored_template"}
+{"text":"force 10 newton kar do","label":"force","language":"hinglish","topic":"friction","template_id":"force_train_9","provenance":"team_authored_template"}
+{"text":"make the friction coefficient 0.2","label":"friction","language":"en","topic":"friction","template_id":"friction_train_2","provenance":"team_authored_template"}
+{"text":"make the friction coefficient 0.4","label":"friction","language":"en","topic":"friction","template_id":"friction_train_2","provenance":"team_authored_template"}
+{"text":"make the friction coefficient 0.6","label":"friction","language":"en","topic":"friction","template_id":"friction_train_2","provenance":"team_authored_template"}
+{"text":"घर्षण को 0.2 रखो","label":"friction","language":"hi","topic":"friction","template_id":"friction_train_6","provenance":"team_authored_template"}
+{"text":"घर्षण को 0.4 रखो","label":"friction","language":"hi","topic":"friction","template_id":"friction_train_6","provenance":"team_authored_template"}
+{"text":"घर्षण को 0.6 रखो","label":"friction","language":"hi","topic":"friction","template_id":"friction_train_6","provenance":"team_authored_template"}
+{"text":"gharsan ko 0.2 rakho","label":"friction","language":"hinglish","topic":"friction","template_id":"friction_train_9","provenance":"team_authored_template"}
+{"text":"gharsan ko 0.4 rakho","label":"friction","language":"hinglish","topic":"friction","template_id":"friction_train_9","provenance":"team_authored_template"}
+{"text":"gharsan ko 0.6 rakho","label":"friction","language":"hinglish","topic":"friction","template_id":"friction_train_9","provenance":"team_authored_template"}
+{"text":"set upward pull to 8 N","label":"pull","language":"en","topic":"string","template_id":"pull_train_2","provenance":"team_authored_template"}
+{"text":"set upward pull to 12 N","label":"pull","language":"en","topic":"string","template_id":"pull_train_2","provenance":"team_authored_template"}
+{"text":"set upward pull to 18 N","label":"pull","language":"en","topic":"string","template_id":"pull_train_2","provenance":"team_authored_template"}
+{"text":"ऊपर की खींच 8 न्यूटन करो","label":"pull","language":"hi","topic":"string","template_id":"pull_train_6","provenance":"team_authored_template"}
+{"text":"ऊपर की खींच 12 न्यूटन करो","label":"pull","language":"hi","topic":"string","template_id":"pull_train_6","provenance":"team_authored_template"}
+{"text":"ऊपर की खींच 18 न्यूटन करो","label":"pull","language":"hi","topic":"string","template_id":"pull_train_6","provenance":"team_authored_template"}
+{"text":"pull 8 newton kar do","label":"pull","language":"hinglish","topic":"string","template_id":"pull_train_9","provenance":"team_authored_template"}
+{"text":"pull 12 newton kar do","label":"pull","language":"hinglish","topic":"string","template_id":"pull_train_9","provenance":"team_authored_template"}
+{"text":"pull 18 newton kar do","label":"pull","language":"hinglish","topic":"string","template_id":"pull_train_9","provenance":"team_authored_template"}
+{"text":"make the breaking limit 10 N","label":"strength","language":"en","topic":"string","template_id":"strength_train_2","provenance":"team_authored_template"}
+{"text":"make the breaking limit 15 N","label":"strength","language":"en","topic":"string","template_id":"strength_train_2","provenance":"team_authored_template"}
+{"text":"make the breaking limit 20 N","label":"strength","language":"en","topic":"string","template_id":"strength_train_2","provenance":"team_authored_template"}
+{"text":"रस्सी की ताकत 10 रखो","label":"strength","language":"hi","topic":"string","template_id":"strength_train_6","provenance":"team_authored_template"}
+{"text":"रस्सी की ताकत 15 रखो","label":"strength","language":"hi","topic":"string","template_id":"strength_train_6","provenance":"team_authored_template"}
+{"text":"रस्सी की ताकत 20 रखो","label":"strength","language":"hi","topic":"string","template_id":"strength_train_6","provenance":"team_authored_template"}
+{"text":"rassi ki taakat 10 newton karo","label":"strength","language":"hinglish","topic":"string","template_id":"strength_train_9","provenance":"team_authored_template"}
+{"text":"rassi ki taakat 15 newton karo","label":"strength","language":"hinglish","topic":"string","template_id":"strength_train_9","provenance":"team_authored_template"}
+{"text":"rassi ki taakat 20 newton karo","label":"strength","language":"hinglish","topic":"string","template_id":"strength_train_9","provenance":"team_authored_template"}
+{"text":"make the mass 1 kg","label":"mass","language":"en","topic":"spring","template_id":"mass_train_2","provenance":"team_authored_template"}
+{"text":"make the mass 2 kg","label":"mass","language":"en","topic":"spring","template_id":"mass_train_2","provenance":"team_authored_template"}
+{"text":"make the mass 4 kg","label":"mass","language":"en","topic":"spring","template_id":"mass_train_2","provenance":"team_authored_template"}
+{"text":"वजन 1 किलोग्राम रखो","label":"mass","language":"hi","topic":"spring","template_id":"mass_train_6","provenance":"team_authored_template"}
+{"text":"वजन 2 किलोग्राम रखो","label":"mass","language":"hi","topic":"spring","template_id":"mass_train_6","provenance":"team_authored_template"}
+{"text":"वजन 4 किलोग्राम रखो","label":"mass","language":"hi","topic":"spring","template_id":"mass_train_6","provenance":"team_authored_template"}
+{"text":"wajan 1 kilo rakhna","label":"mass","language":"hinglish","topic":"spring","template_id":"mass_train_9","provenance":"team_authored_template"}
+{"text":"wajan 2 kilo rakhna","label":"mass","language":"hinglish","topic":"spring","template_id":"mass_train_9","provenance":"team_authored_template"}
+{"text":"wajan 4 kilo rakhna","label":"mass","language":"hinglish","topic":"spring","template_id":"mass_train_9","provenance":"team_authored_template"}
+{"text":"fire at 8 m per second","label":"speed","language":"en","topic":"projectile","template_id":"speed_train_2","provenance":"team_authored_template"}
+{"text":"fire at 10 m per second","label":"speed","language":"en","topic":"projectile","template_id":"speed_train_2","provenance":"team_authored_template"}
+{"text":"fire at 15 m per second","label":"speed","language":"en","topic":"projectile","template_id":"speed_train_2","provenance":"team_authored_template"}
+{"text":"गेंद को 8 की गति से फेंको","label":"speed","language":"hi","topic":"projectile","template_id":"speed_train_6","provenance":"team_authored_template"}
+{"text":"गेंद को 10 की गति से फेंको","label":"speed","language":"hi","topic":"projectile","template_id":"speed_train_6","provenance":"team_authored_template"}
+{"text":"गेंद को 15 की गति से फेंको","label":"speed","language":"hi","topic":"projectile","template_id":"speed_train_6","provenance":"team_authored_template"}
+{"text":"ball ko 8 meter per second se pheko","label":"speed","language":"hinglish","topic":"projectile","template_id":"speed_train_9","provenance":"team_authored_template"}
+{"text":"ball ko 10 meter per second se pheko","label":"speed","language":"hinglish","topic":"projectile","template_id":"speed_train_9","provenance":"team_authored_template"}
+{"text":"ball ko 15 meter per second se pheko","label":"speed","language":"hinglish","topic":"projectile","template_id":"speed_train_9","provenance":"team_authored_template"}
+{"text":"aim at 30 degrees","label":"angle","language":"en","topic":"projectile","template_id":"angle_train_2","provenance":"team_authored_template"}
+{"text":"aim at 45 degrees","label":"angle","language":"en","topic":"projectile","template_id":"angle_train_2","provenance":"team_authored_template"}
+{"text":"aim at 60 degrees","label":"angle","language":"en","topic":"projectile","template_id":"angle_train_2","provenance":"team_authored_template"}
+{"text":"गेंद को 30 डिग्री पर फेंको","label":"angle","language":"hi","topic":"projectile","template_id":"angle_train_6","provenance":"team_authored_template"}
+{"text":"गेंद को 45 डिग्री पर फेंको","label":"angle","language":"hi","topic":"projectile","template_id":"angle_train_6","provenance":"team_authored_template"}
+{"text":"गेंद को 60 डिग्री पर फेंको","label":"angle","language":"hi","topic":"projectile","template_id":"angle_train_6","provenance":"team_authored_template"}
+{"text":"ball ko 30 degree pe pheko","label":"angle","language":"hinglish","topic":"projectile","template_id":"angle_train_9","provenance":"team_authored_template"}
+{"text":"ball ko 45 degree pe pheko","label":"angle","language":"hinglish","topic":"projectile","template_id":"angle_train_9","provenance":"team_authored_template"}
+{"text":"ball ko 60 degree pe pheko","label":"angle","language":"hinglish","topic":"projectile","template_id":"angle_train_9","provenance":"team_authored_template"}
+{"text":"make the spring constant 4","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_train_2","provenance":"team_authored_template"}
+{"text":"make the spring constant 8","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_train_2","provenance":"team_authored_template"}
+{"text":"make the spring constant 16","label":"stiffness","language":"en","topic":"spring","template_id":"stiffness_train_2","provenance":"team_authored_template"}
+{"text":"स्प्रिंग स्थिरांक 4 रखो","label":"stiffness","language":"hi","topic":"spring","template_id":"stiffness_train_6","provenance":"team_authored_template"}
+{"text":"स्प्रिंग स्थिरांक 8 रखो","label":"stiffness","language":"hi","topic":"spring","template_id":"stiffness_train_6","provenance":"team_authored_template"}
+{"text":"स्प्रिंग स्थिरांक 16 रखो","label":"stiffness","language":"hi","topic":"spring","template_id":"stiffness_train_6","provenance":"team_authored_template"}
+{"text":"spring constant 4 rakhna","label":"stiffness","language":"hinglish","topic":"spring","template_id":"stiffness_train_9","provenance":"team_authored_template"}
+{"text":"spring constant 8 rakhna","label":"stiffness","language":"hinglish","topic":"spring","template_id":"stiffness_train_9","provenance":"team_authored_template"}
+{"text":"spring constant 16 rakhna","label":"stiffness","language":"hinglish","topic":"spring","template_id":"stiffness_train_9","provenance":"team_authored_template"}
+{"text":"stretch the mass 0.3 meters","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_train_2","provenance":"team_authored_template"}
+{"text":"stretch the mass 0.5 meters","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_train_2","provenance":"team_authored_template"}
+{"text":"stretch the mass 1 meters","label":"amplitude","language":"en","topic":"spring","template_id":"amplitude_train_2","provenance":"team_authored_template"}
+{"text":"ब्लॉक को 0.3 मीटर खींचकर छोड़ो","label":"amplitude","language":"hi","topic":"spring","template_id":"amplitude_train_6","provenance":"team_authored_template"}
+{"text":"ब्लॉक को 0.5 मीटर खींचकर छोड़ो","label":"amplitude","language":"hi","topic":"spring","template_id":"amplitude_train_6","provenance":"team_authored_template"}
+{"text":"ब्लॉक को 1 मीटर खींचकर छोड़ो","label":"amplitude","language":"hi","topic":"spring","template_id":"amplitude_train_6","provenance":"team_authored_template"}
+{"text":"spring ko 0.3 meter stretch karo","label":"amplitude","language":"hinglish","topic":"spring","template_id":"amplitude_train_9","provenance":"team_authored_template"}
+{"text":"spring ko 0.5 meter stretch karo","label":"amplitude","language":"hinglish","topic":"spring","template_id":"amplitude_train_9","provenance":"team_authored_template"}
+{"text":"spring ko 1 meter stretch karo","label":"amplitude","language":"hinglish","topic":"spring","template_id":"amplitude_train_9","provenance":"team_authored_template"}
+{"text":"what happens if gravity becomes 2","label":"unknown","language":"en","topic":"friction","template_id":"unknown_train_2","provenance":"team_authored_template"}
+{"text":"what happens if gravity becomes 5","label":"unknown","language":"en","topic":"friction","template_id":"unknown_train_2","provenance":"team_authored_template"}
+{"text":"what happens if gravity becomes 10","label":"unknown","language":"en","topic":"friction","template_id":"unknown_train_2","provenance":"team_authored_template"}
+{"text":"गुरुत्वाकर्षण 2 होने पर क्या होगा","label":"unknown","language":"hi","topic":"friction","template_id":"unknown_train_6","provenance":"team_authored_template"}
+{"text":"गुरुत्वाकर्षण 5 होने पर क्या होगा","label":"unknown","language":"hi","topic":"friction","template_id":"unknown_train_6","provenance":"team_authored_template"}
+{"text":"गुरुत्वाकर्षण 10 होने पर क्या होगा","label":"unknown","language":"hi","topic":"friction","template_id":"unknown_train_6","provenance":"team_authored_template"}
+{"text":"gravity 2 karne se kya hoga","label":"unknown","language":"hinglish","topic":"friction","template_id":"unknown_train_9","provenance":"team_authored_template"}
+{"text":"gravity 5 karne se kya hoga","label":"unknown","language":"hinglish","topic":"friction","template_id":"unknown_train_9","provenance":"team_authored_template"}
+{"text":"gravity 10 karne se kya hoga","label":"unknown","language":"hinglish","topic":"friction","template_id":"unknown_train_9","provenance":"team_authored_template"}

@@ -1,0 +1,948 @@
+{
+  "model": "google/muril-base-cased",
+  "labels": [
+    "amplitude",
+    "angle",
+    "force",
+    "friction",
+    "mass",
+    "pull",
+    "speed",
+    "stiffness",
+    "strength",
+    "unknown"
+  ],
+  "threshold": 0.12,
+  "training_config": {
+    "epochs": 10,
+    "learning_rate": 5e-05,
+    "batch_size": 4,
+    "gradient_accumulation_steps": 1
+  },
+  "train_examples": 210,
+  "validation_examples": 90,
+  "test_examples": 100,
+  "validation": {
+    "accuracy": 0.45555555555555555,
+    "macro_f1": 0.39675324675324675,
+    "valid_command_recovery": 0.3950617283950617,
+    "false_action_predictions_on_unknown": 0,
+    "by_language": {
+      "en": {
+        "total": 30,
+        "accuracy": 0.4
+      },
+      "hi": {
+        "total": 30,
+        "accuracy": 0.5666666666666667
+      },
+      "hinglish": {
+        "total": 30,
+        "accuracy": 0.4
+      }
+    },
+    "per_label_f1": {
+      "amplitude": 0.0,
+      "angle": 1.0,
+      "force": 0.8181818181818182,
+      "friction": 0.5,
+      "mass": 1.0,
+      "pull": 0.0,
+      "speed": 0.36363636363636365,
+      "stiffness": 0.0,
+      "strength": 0.0,
+      "unknown": 0.2857142857142857
+    }
+  },
+  "validation_thresholds": [
+    {
+      "threshold": 0.1,
+      "accuracy": 0.8222222222222222,
+      "macro_f1": 0.8091176470588236,
+      "valid_command_recovery": 0.8148148148148148,
+      "false_action_predictions_on_unknown": 1,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.9
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.7666666666666667
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.8
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.8,
+        "angle": 1.0,
+        "force": 0.6,
+        "friction": 1.0,
+        "mass": 1.0,
+        "pull": 0.0,
+        "speed": 1.0,
+        "stiffness": 1.0,
+        "strength": 0.75,
+        "unknown": 0.9411764705882353
+      }
+    },
+    {
+      "threshold": 0.12,
+      "accuracy": 0.45555555555555555,
+      "macro_f1": 0.39675324675324675,
+      "valid_command_recovery": 0.3950617283950617,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.4
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.5666666666666667
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.4
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 1.0,
+        "force": 0.8181818181818182,
+        "friction": 0.5,
+        "mass": 1.0,
+        "pull": 0.0,
+        "speed": 0.36363636363636365,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.2857142857142857
+      }
+    },
+    {
+      "threshold": 0.15,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.18,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.2,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.25,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.3,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    },
+    {
+      "threshold": 0.95,
+      "accuracy": 0.1,
+      "macro_f1": 0.01818181818181818,
+      "valid_command_recovery": 0.0,
+      "false_action_predictions_on_unknown": 0,
+      "by_language": {
+        "en": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hi": {
+          "total": 30,
+          "accuracy": 0.1
+        },
+        "hinglish": {
+          "total": 30,
+          "accuracy": 0.1
+        }
+      },
+      "per_label_f1": {
+        "amplitude": 0.0,
+        "angle": 0.0,
+        "force": 0.0,
+        "friction": 0.0,
+        "mass": 0.0,
+        "pull": 0.0,
+        "speed": 0.0,
+        "stiffness": 0.0,
+        "strength": 0.0,
+        "unknown": 0.18181818181818182
+      }
+    }
+  ],
+  "test": {
+    "accuracy": 0.47,
+    "macro_f1": 0.46008403361344535,
+    "valid_command_recovery": 0.4111111111111111,
+    "false_action_predictions_on_unknown": 0,
+    "by_language": {
+      "en": {
+        "total": 40,
+        "accuracy": 0.475
+      },
+      "hi": {
+        "total": 30,
+        "accuracy": 0.5333333333333333
+      },
+      "hinglish": {
+        "total": 30,
+        "accuracy": 0.4
+      }
+    },
+    "per_label_f1": {
+      "amplitude": 0.3333333333333333,
+      "angle": 1.0,
+      "force": 0.7058823529411765,
+      "friction": 0.5714285714285714,
+      "mass": 0.8888888888888888,
+      "pull": 0.0,
+      "speed": 0.8235294117647058,
+      "stiffness": 0.0,
+      "strength": 0.0,
+      "unknown": 0.2777777777777778
+    }
+  },
+  "baseline_test": {
+    "accuracy": 0.64,
+    "macro_f1": 0.6540839208950665,
+    "valid_command_recovery": 0.6,
+    "false_action_predictions_on_unknown": 0,
+    "by_language": {
+      "en": {
+        "total": 40,
+        "accuracy": 0.65
+      },
+      "hi": {
+        "total": 30,
+        "accuracy": 0.5
+      },
+      "hinglish": {
+        "total": 30,
+        "accuracy": 0.7666666666666667
+      }
+    },
+    "per_label_f1": {
+      "amplitude": 0.6666666666666666,
+      "angle": 0.8888888888888888,
+      "force": 0.7272727272727273,
+      "friction": 1.0,
+      "mass": 0.8421052631578947,
+      "pull": 0.7058823529411765,
+      "speed": 0.6666666666666666,
+      "stiffness": 0.46153846153846156,
+      "strength": 0.18181818181818182,
+      "unknown": 0.4
+    }
+  },
+  "valid_command_recovery_gain": -0.18888888888888888,
+  "passes_app_gate": false,
+  "errors": [
+    {
+      "text": "change applied force to 5 N",
+      "language": "en",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "लागू बल 5 न्यूटन रखो",
+      "language": "hi",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "dhakka 10 N rakhna",
+      "language": "hinglish",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "applied force 3 karna",
+      "language": "hinglish",
+      "expected": "force",
+      "predicted": "unknown"
+    },
+    {
+      "text": "the coefficient of friction should be 0.2",
+      "language": "en",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "set mu on the floor at 0.4",
+      "language": "en",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "use roughness level 0.2",
+      "language": "en",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "घर्षण का मान 0.4 होना चाहिए",
+      "language": "hi",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "gharsan 0.4 karna",
+      "language": "hinglish",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "mu value 0.2 rakhna",
+      "language": "hinglish",
+      "expected": "friction",
+      "predicted": "unknown"
+    },
+    {
+      "text": "apply a 8 newton upward tug",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "change the winch pull to 12",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "pull upward at 18 N",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "use 8 newtons on this rope",
+      "language": "en",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "डोरी को ऊपर 12 न्यूटन से खींचना",
+      "language": "hi",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "खींचने वाला बल 18 न्यूटन रखो",
+      "language": "hi",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "रस्सी की खींच 8 कर दो",
+      "language": "hi",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "upar wali pull 12 newton karo",
+      "language": "hinglish",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "rassi pe 18 N ka pull do",
+      "language": "hinglish",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "winch ka tension 8 rakhna",
+      "language": "hinglish",
+      "expected": "pull",
+      "predicted": "unknown"
+    },
+    {
+      "text": "let the rope snap above 10 newtons",
+      "language": "en",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "give this string a 15 N limit",
+      "language": "en",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "raise rope durability to 20",
+      "language": "en",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "set maximum tension before breaking to 10",
+      "language": "en",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "रस्सी 15 न्यूटन पर टूटे",
+      "language": "hi",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "डोरी की सीमा 20 न्यूटन होना चाहिए",
+      "language": "hi",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "ताकत 10 न्यूटन कर दो",
+      "language": "hi",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "rope 15 newton tak hi jhele",
+      "language": "hinglish",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "string ki capacity 20 set karo",
+      "language": "hinglish",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "snap limit 10 N karo",
+      "language": "hinglish",
+      "expected": "strength",
+      "predicted": "unknown"
+    },
+    {
+      "text": "spring block ka wajan 4 karo",
+      "language": "hinglish",
+      "expected": "mass",
+      "predicted": "unknown"
+    },
+    {
+      "text": "is block ko 1 kilo banao",
+      "language": "hinglish",
+      "expected": "mass",
+      "predicted": "unknown"
+    },
+    {
+      "text": "give the projectile 8 m/s at launch",
+      "language": "en",
+      "expected": "speed",
+      "predicted": "unknown"
+    },
+    {
+      "text": "send the ball off at 15 meters a second",
+      "language": "en",
+      "expected": "speed",
+      "predicted": "unknown"
+    },
+    {
+      "text": "projectile ko 15 mps pe launch karo",
+      "language": "hinglish",
+      "expected": "speed",
+      "predicted": "force"
+    },
+    {
+      "text": "make the spring harder with k equal to 4",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "set spring resistance to 8 N/m",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "let this spring have stiffness 16",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "change the coil constant to 4",
+      "language": "en",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "कुंडली की कठोरता 8 रखो",
+      "language": "hi",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "स्प्रिंग का k 16 कर दो",
+      "language": "hi",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "लचक का स्थिरांक 4 करो",
+      "language": "hi",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "coil ki stiffness 8 set karo",
+      "language": "hinglish",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "spring ko 16 N per meter karo",
+      "language": "hinglish",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "spring ka k 4 rakho",
+      "language": "hinglish",
+      "expected": "stiffness",
+      "predicted": "unknown"
+    },
+    {
+      "text": "pull the spring mass back 0.3 m before release",
+      "language": "en",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "begin 0.5 meters from the middle",
+      "language": "en",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "use a 1 m starting stretch",
+      "language": "en",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "बीच से 0.5 मीटर दूर शुरू करो",
+      "language": "hi",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "दोलन का आयाम 1 रखो",
+      "language": "hi",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "छोड़ने से पहले 0.3 मीटर खींचो",
+      "language": "hi",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "mass ko center se 0.5 meter hatao",
+      "language": "hinglish",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    },
+    {
+      "text": "initial stretch 1 m rakhna",
+      "language": "hinglish",
+      "expected": "amplitude",
+      "predicted": "unknown"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.14",
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "sklearn": "1.9.1",
+    "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"
+  },
+  "limits": "Team-authored templates only; no independent learner speakers or real ASR transcripts."
+}

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a35">
+  <title>BoloLab | Speak physics into motion</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="hero-topline"><span class="brand-mark" aria-hidden="true">B</span><span class="brand-name">BOLOLAB</span><span class="hero-pill">Voice-first physics lab</span></div>
+        <p class="eyebrow">INCLUSIVE EDUCATION · IDEALISED PHYSICS</p>
+        <h1>Say it.<br><em>See it move.</em></h1>
+        <p class="hero-description">Change a force with your voice. Watch the calculated motion. Save two runs and see exactly what changed.</p>
+        <a class="hero-cta" href="#voice-title">Start with your voice</a>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-visual-label"><span class="live-dot"></span> THE EXPERIMENT, IN MOTION</div>
+        <div class="hero-speech"><span class="hero-speech-icon">◖))</span><span>“Force paanch newton karo”</span></div>
+        <div class="hero-lab"><div class="hero-lab-grid"></div><div class="hero-motion-line"></div><div class="hero-motion-block">5 N</div><div class="hero-motion-target"></div><span class="hero-origin">0 m</span><span class="hero-distance">DISTANCE →</span></div>
+        <div class="hero-flow"><span>01 · SPEAK</span><span>02 · SIMULATE</span><span>03 · COMPARE</span></div>
+      </div>
+    </header>
+    <div id="react-root" hidden></div>
+    <section class="topics" aria-label="Choose a physics topic">
+      <button id="topic-string" type="button" class="topic-card active" aria-pressed="true"><span class="topic-icon" aria-hidden="true">⛓</span><span><strong>Hanging block + string</strong><small>Will it rise, fall, or snap?</small></span></button>
+      <button id="topic-friction" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">▰</span><span><strong>Force + friction</strong><small>How far will it slide?</small></span></button>
+      <button id="topic-projectile" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">↗</span><span><strong>Projectile motion</strong><small>How far will it fly?</small></span></button>
+      <button id="topic-spring" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">〰</span><span><strong>Spring + mass</strong><small>How fast will it oscillate?</small></span></button>
+    </section>
+    <section class="card experiment-card" aria-labelledby="experiment-title">
+      <div class="section-head"><h2 id="experiment-title">Hanging block + string</h2><span class="badge">Idealised model</span></div>
+      <p id="assumptions" class="muted">A 1 kg block begins 2 m above the floor. A string pulls upward for 1 second. Gravity is 9.8 m/s². If pull exceeds string strength, it snaps immediately and the block falls. Floor and ceiling are 4 m apart.</p>
+      <div class="settings" aria-label="Current experiment settings">
+        <div><span id="setting-one-label">Pull force</span><strong id="setting-one">12 N</strong></div>
+        <div><span id="setting-two-label">String strength</span><strong id="setting-two">15 N</strong></div>
+        <div id="setting-three-wrap"><span id="setting-three-label">Block mass</span><strong id="setting-three">1 kg</strong></div>
+      </div>
+      <div id="string-scene" class="scene string-scene" role="img" aria-label="Animated hanging block and string">
+        <div class="scene-ceiling"></div><div class="scene-floor"></div>
+        <div id="rope" class="rope"></div><div id="rope-break" class="rope-break" aria-hidden="true">✦ SNAP!</div>
+        <div id="string-block" class="scene-block">1 kg</div>
+        <div id="ghost-block" class="ghost-block" aria-hidden="true"></div>
+        <div class="height-mark height-top">4 m</div><div class="height-mark height-middle">2 m</div><div class="height-mark height-bottom">0 m</div>
+        <div id="motion-arrow" class="motion-arrow" aria-hidden="true">↑</div>
+      </div>
+      <div id="friction-scene" class="scene friction-scene" role="img" aria-label="Animated block sliding across a floor" hidden>
+        <div class="friction-floor"></div><div id="sliding-block" class="scene-block">1 kg</div><div id="slide-ghost" class="ghost-block" aria-hidden="true"></div>
+        <div class="force-arrow" aria-hidden="true">→ Force</div>
+        <div class="slide-axis" aria-hidden="true"><span>0 m</span><span id="slide-scale">10 m</span></div>
+      </div>
+      <div id="projectile-scene" class="scene projectile-scene" role="img" aria-label="Animated projectile trajectory" hidden>
+        <div class="projectile-ground"></div><svg class="projectile-trail" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><polyline id="projectile-path" fill="none" stroke="#208462" stroke-width="3" stroke-dasharray="9 7"/></svg>
+        <div id="projectile-target" class="projectile-target" aria-hidden="true"></div>
+        <div id="projectile-ball" class="projectile-ball" aria-hidden="true"></div>
+        <div class="projectile-caption">Launch → calculated flight → landing</div>
+      </div>
+      <div id="spring-scene" class="scene spring-scene" role="img" aria-label="Animated mass oscillating on a spring" hidden>
+        <div class="spring-wall"></div><div id="spring-coil" class="spring-coil" aria-hidden="true"></div>
+        <div id="spring-block" class="scene-block">1 kg</div><div class="spring-equilibrium" aria-hidden="true">equilibrium</div>
+      </div>
+      <div class="motion-hud">
+        <strong id="motion-readout" aria-live="off">Current height: 2.00 m</strong>
+        <button id="replay" type="button" class="quiet" disabled aria-label="Replay latest run animation">↻ Replay latest run</button>
+      </div>
+      <div class="force-flow" aria-label="Calculated motion factors">
+        <h3>Why it moves</h3>
+        <div class="force-row"><span id="force-one-label">↑ Pull</span><div class="force-track"><div id="force-one-bar" class="force-fill pull-fill"></div></div><strong id="force-one-value">12.00 N</strong></div>
+        <div class="force-row"><span id="force-two-label">↓ Weight</span><div class="force-track"><div id="force-two-bar" class="force-fill weight-fill"></div></div><strong id="force-two-value">9.80 N</strong></div>
+        <p id="force-explanation">Pull exceeds weight, so the intact block rises. The string holds up to 15.00 N.</p>
+      </div>
+      <p id="visual-status" class="visual-status" role="status" aria-live="polite">Preview: with 12 N pull, the block will rise.</p>
+      <ol id="visual-steps" class="visual-steps" aria-label="Physics event sequence"></ol>
+    </section>
+    <section class="card voice-card" aria-labelledby="voice-title">
+      <h2 id="voice-title">Speak an instruction</h2>
+      <p class="voice-lead">Your voice is the control panel. Say one change at a time, then run the lab.</p>
+      <p id="example-commands" class="muted">Try “Set pull to 12 newtons”, “Run the experiment”, “Set pull to 18 newtons”, then “Run again and compare”. The string snaps above 15 N. Say “No, pull 10 newtons” to correct it.</p>
+      <div class="control-row">
+        <label for="language">Speech language</label>
+        <select id="language" aria-label="Speech recognition language"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi (India)</option><option value="hinglish">Hinglish (experimental; uses English India recognition)</option></select>
+      </div>
+      <div class="control-row buttons"><button id="mic" type="button" class="primary" aria-label="Start voice recognition">🎙 Speak</button><button id="stop" type="button" disabled>Stop</button><button id="mute" type="button" aria-pressed="false">🔊 Voice on</button></div>
+      <p id="voice-availability" class="note" role="status" aria-live="polite"></p>
+      <p id="listening" role="status" aria-live="polite">Ready. Press Speak to start.</p>
+      <p class="transcript">Heard: <span id="transcript">—</span></p>
+      <form id="command-form"><label for="command">Text fallback</label><div class="control-row"><input id="command" type="text" autocomplete="off" placeholder="Type an instruction" aria-describedby="reply"><button type="submit">Send</button></div></form>
+      <div class="reply" id="reply" role="status" aria-live="polite">Set a variable, then run the experiment.</div>
+      <div class="control-row"><button id="hear-reply" type="button" class="quiet">Hear reply again</button><span id="speech-status" class="muted" role="status" aria-live="polite">Speech output ready.</span></div>
+    </section>
+    <section class="card results-card" aria-labelledby="results-title">
+      <div class="section-head"><h2 id="results-title">Results</h2><button id="restart" type="button" class="quiet">Restart lab</button></div>
+      <p class="results-lead">Two saved runs. One clear difference.</p>
+      <div class="runs"><article class="run"><h3>Run A</h3><div id="run-a">No run yet.</div></article><article class="run"><h3>Run B</h3><div id="run-b">No run yet.</div></article></div>
+      <div class="distance-chart" aria-label="Result comparison chart">
+        <div class="bar-row"><span>Run A</span><div class="bar-track"><div id="bar-a" class="bar bar-a"></div></div><strong id="bar-a-label">—</strong></div>
+        <div class="bar-row"><span>Run B</span><div class="bar-track"><div id="bar-b" class="bar bar-b"></div></div><strong id="bar-b-label">—</strong></div>
+      </div>
+      <p id="comparison" class="comparison" role="status" aria-live="polite">Run twice to compare distance.</p>
+      <p id="physics-note" class="muted">The animation follows the calculated position over one second.</p>
+      <p class="muted">A third run starts a new A/B pair. Restart restores the default settings.</p>
+    </section>
+    <footer><p>Speech recognition support varies by browser and device and may require a network connection. The app uses the browser Web Speech API, not Wispr Flow. <a href="docs/VOICE_AND_ACCESSIBILITY.md">Voice details</a> · <a href="README.md">Project README</a></p></footer>
+  </main>
+  <script src="src/physics.js"></script>
+  <script src="src/commands.js"></script>
+  <script src="src/intent-model.js"></script>
+  <script src="src/app.js"></script>
+  <script src="src/react-loader.js"></script>
+</body>
+</html>

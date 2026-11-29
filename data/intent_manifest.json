@@ -1,0 +1,15 @@
+{
+  "created": "2026-11-29",
+  "provenance": "Team-authored templates expanded with numeric values; no student data",
+  "model_task": "One of nine setting fields or unknown; numeric extraction stays deterministic",
+  "counts": {
+    "train": 210,
+    "val": 90,
+    "test": 100
+  },
+  "warnings": [
+    "Numeric variants of a template are correlated; validation and test use different templates.",
+    "The test set has no independent student speakers or speech recognition errors.",
+    "These results must not be described as real-world bilingual accuracy."
+  ]
+}
