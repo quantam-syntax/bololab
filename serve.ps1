@@ -1,4 +1,7 @@
-param([ValidateRange(1024, 65535)][int]$Port = 8080)
+param(
+    [ValidateRange(1024, 65535)][int]$Port = 8080,
+    [switch]$OpenBrowser
+)
 
 # A tiny localhost-only static server for Windows development.
 # It serves an explicit allowlist; local environment files are never exposed.
@@ -21,6 +24,13 @@ function Send-Response {
 try {
     $listener.Start()
     Write-Host "BoloLab is running at http://localhost:$Port/ (press Ctrl+C to stop)"
+    if ($OpenBrowser) {
+        try {
+            Start-Process "http://localhost:$Port/" | Out-Null
+        } catch {
+            Write-Warning "Could not open the browser automatically. Open http://localhost:$Port/ manually."
+        }
+    }
     while ($true) {
         $client = $listener.AcceptTcpClient()
         try {

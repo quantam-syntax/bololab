@@ -2,25 +2,37 @@
 
 BoloLab is a voice-first, animated science prototype for the Scaler × Wispr Flow “India Runs on Voice” hackathon. Choose **Hanging block + string**, **Force + friction**, **Projectile motion**, **Spring + mass**, **Chemistry: dilution**, or **Density + buoyancy**; change a variable, watch the calculated visual state, and compare two saved runs. A React control panel adds sliders, presets and Run/Compare buttons; deterministic calculation and animation remain local JavaScript. A small supervised intent classifier handles selected Hinglish phrases missed by the strict parser in the original physics labs. It has English, Hindi and experimental Hinglish choices plus a text fallback. Speech recognition depends on the browser and device; one user reported that the spoken Hinglish force change, animation and Run A/B comparison worked on their device. Broader microphone support, including the two new labs, is unverified.
 
-## Run without keys
+## Start in one command, without keys
 
-Install Docker Desktop or another Docker Compose implementation. From this folder:
+**Windows PowerShell (no Docker needed):** From this project folder, run:
 
-```sh
-docker compose up
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Open `http://localhost:8080`. No API key, account, manual build step, package install, or backend is required. Stop with `Ctrl+C`. Compose builds a small Nginx image containing only the app, tests, README and docs; local `.env` files are not served. A live deployment needs HTTPS for reliable microphone permissions. The app does not use Wispr Flow's API.
+The built-in launcher picks a free localhost port (starting at 8080), opens the app in your default browser, and prints its URL. Keep that PowerShell window open while using BoloLab; `Ctrl+C` stops it. This runs the real app, not a mock voice recognizer. Chrome microphone permission and network access may still be needed for speech recognition. If the browser does not open automatically, visit the URL printed by the launcher.
+
+For a clean checkout on the same computer, use a new empty folder outside your current copy:
+
+```powershell
+git clone https://github.com/quantam-syntax/bololab.git bololab-fresh
+cd bololab-fresh
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
+```
+
+The public GitHub link must contain the latest commit for this to test the submitted code. If you have Docker, use `docker compose up --build` instead of the final PowerShell command; that is the evaluator's one-command path. The Windows launcher is a convenience for local use and auto-opens the browser after the server binds.
+
+**Docker Compose (the hackathon build path):** Install Docker Desktop or another Docker Compose implementation. From this folder, run:
+
+```sh
+docker compose up --build
+```
+
+Open `http://localhost:8080`. No API key, account, separate build step, package install inside the project, or backend is required. Stop with `Ctrl+C`. Compose builds a small Nginx image containing only the app, tests, README and docs; local `.env` files are not served. A live deployment needs HTTPS for reliable microphone permissions. The app does not use Wispr Flow's API.
 
 The React control panel loads pinned React 18.3.1 UMD scripts from unpkg, with jsDelivr as a second source, so **that enhancement needs internet access**. If both CDNs fail, the app displays a fallback notice and keeps the original topic/settings controls, voice, text and simulation available. This dependency has no API key or subscription.
 
-**Windows without Docker:** From PowerShell in this folder, run:
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\serve.ps1
-```
-
-Then open `http://localhost:8080` in Chrome. Keep the PowerShell window open while testing; press `Ctrl+C` to stop. The launcher serves only an explicit list of app files. It was tested locally with HTTP 200 for the app and assets and HTTP 404 for `.env`.
+The Windows launcher calls the included `serve.ps1`, which serves only an explicit list of app files. It was tested locally with HTTP 200 for the app and assets and HTTP 404 for `.env`. If another program is already on 8080, use the port printed by `start.ps1` for the test and collector URLs below.
 
 Opening `index.html` as `file://` can show text results while microphone recognition fails or behaves inconsistently. Use localhost or HTTPS for voice testing. Speech recognition may still need network access and browser support. If Speak fails, read the input status/error shown next to the transcript; if only spoken output fails, press **Hear reply again** and read the output status.
 
