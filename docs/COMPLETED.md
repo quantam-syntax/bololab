@@ -21,3 +21,10 @@
 - Processed one consented one-speaker export with nine reviewed browser transcripts into an ignored pilot audit set. Verified that no training split was created and all three preparation checks passed. The export is stored under `data/private/exports/`, outside public Docker files and ignored by Git.
 - Processed a second reviewed export from the same speaker with three Hinglish-marked browser transcripts. Verified parser outcomes for all three, kept the original and new speaker codes in one private alias group, and rebuilt the pilot set with 12 entries and no training split. Four preparation checks pass. Both exports and an identical duplicate copy remain under ignored `data/private/` paths.
 - Expanded the simulated-DOM interaction page with a negated-command state check and passed **19/19** checks. Browser execution and actual microphone behavior are still unverified.
+
+**2026-11-30 (Hrishi)**
+
+- Ran standalone verification suites for physics known values (**44/44**), parser/intent safety (**85/85**), built-in `tests.js` (**54/54**), and `tools/test_prepare_real_data.py` (**4/4**).
+- Verified `docker compose up` on Pop!_OS with zero keys (`nginx:1.27-alpine` on port `8080`) and confirmed `/tests.html` (**54/54**) and `/integration.html` (**19/19**) pass in a real browser.
+- Verified `/` in the live container (React panel, Hanging string Run A at `3.10 m`, no-microphone fallback, text input, and TTS) and fixed `#language` `<select>` overflow in `style-v2.css`.
+- Live microphone testing on Chrome, mobile/screen-reader testing, and private voice-export review remain separate device/data steps.

@@ -48,7 +48,7 @@ React panel source parsed and rendered with a mock React runtime: three string s
 
 The physics agent's code review caught and prompted fixes for multiple-number commands (which previously could select the first number), non-finite model constants, and the force-margin wording at rest. Additional assertions cover the first two cases.
 
-On 2026-11-30, the UI revision's new stylesheet was served through the Windows launcher with HTTP 200, while `/.env` remained HTTP 404. Source inspection confirmed the string scene retains at least 330 px of height on small screens, allowing the existing calculated block-position animation to fit. The browser host was unavailable, so layout, animation smoothness, focus order and microphone feedback after this revision still need visual QA.
+On 2026-11-30, the UI revision's new stylesheet was served through the Windows launcher with HTTP 200, while `/.env` remained HTTP 404. Source inspection confirmed the string scene retains at least 330 px of height on small screens, allowing the existing calculated block-position animation to fit. After Hrishi's branch was fetched, the fixed mobile microphone dock was removed and the React fallback/topic controls were assigned separate rows. The browser host was unavailable, so layout, animation smoothness, focus order and microphone feedback after this combined revision still need visual QA.
 
 ## Manual interaction procedure
 
@@ -62,6 +62,13 @@ On 2026-11-30, the UI revision's new stylesheet was served through the Windows l
 
 ## Known unverified gates
 
-- Docker Compose could not be run in the inspected shell because Docker was absent.
-- Browser UI and voice could not be run because the browser host was unavailable.
-- Phone and screen reader were not available for verification.
+- Browser UI and real microphone speech on a Web Speech API-enabled browser (e.g., Chrome) remain to be tested live.
+- Phone viewport and screen reader (TalkBack/VoiceOver/NVDA) were not yet tested on physical hardware.
+
+## Verified Docker & browser check (2026-11-30, Hrishi — Pop!_OS)
+
+- `docker compose up` built `bololab-bololab:latest` cleanly in 12.6s with no API keys and served `http://localhost:8080` via `nginx:1.27-alpine`.
+- `/tests.html` passed **54/54** in the live container.
+- `/integration.html` passed **19/19** interaction checks in the live container.
+- On `/`, the React Interactive Lab panel loaded (`1/2 saved runs`), Hanging block + string Run A (`12.00 N` pull / `15.00 N` strength / `1.00 kg` mass) held and ended at `3.10 m`, and the no-microphone fallback disabled **Speak** with the unavailable-recognition notice while text fallback (`"Run the experiment"`) and speech synthesis (`"Finished speaking."`) succeeded.
+- Fixed a minor horizontal overflow on `#language` `<select>` inside `.voice-card` (`style-v2.css`).

@@ -115,19 +115,24 @@ body {
 .results-card h2 { margin: 0; font-size: 1.85rem; }
 .results-card .run { min-height: 126px; }
 .results-card .comparison { max-width: 100%; overflow-wrap: anywhere; }
+.shell:has(#react-root.react-fallback) {
+  grid-template-areas: "hero hero" "journey journey" "voice experiment" "fallback fallback" "controls controls" "results results" "footer footer";
+}
+#react-root.react-fallback { grid-area: fallback; margin: 0; }
 @media (max-width: 1050px) {
   .shell { grid-template-columns: minmax(300px, .85fr) minmax(0, 1.35fr); grid-template-areas: "hero hero" "journey journey" "voice experiment" "controls controls" "results results" "footer footer"; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); }
 }
 @media (max-width: 790px) {
   .shell { grid-template-columns: 1fr; grid-template-areas: "hero" "journey" "voice" "experiment" "controls" "results" "footer"; }
+  .shell:has(#react-root.react-fallback) { grid-template-areas: "hero" "journey" "voice" "experiment" "fallback" "controls" "results" "footer"; }
   .voice-card { position: static; }
   .voice-card .buttons { grid-template-columns: 1.4fr .7fr 1fr; }
   .voice-card .buttons #mic { grid-column: auto; min-height: 52px; font-size: 1rem; }
   .hero { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 620px) {
-  .shell { gap: 12px; padding: 11px 11px 104px; }
+  .shell { gap: 12px; padding: 11px 11px 44px; }
   .hero { display: block; padding: 25px 22px; }
   .hero h1 { font-size: clamp(3rem, 12vw, 4.3rem); }
   .hero .eyebrow { margin-top: 24px; }
@@ -139,9 +144,9 @@ body {
   .journey a strong { font-size: .88rem; }
   .journey a small { display: none; }
   .voice-card, .experiment-card, .results-card { padding: 18px; }
-  .voice-card .buttons { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; grid-template-columns: 1.2fr .55fr .8fr; gap: 7px; margin: 0; padding: 9px max(11px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(11px, env(safe-area-inset-left)); background: #0a2734; border-top: 1px solid #3b7781; box-shadow: 0 -12px 30px #061d2c6b; }
-  .voice-card .buttons #mic { grid-column: auto; min-height: 51px; font-size: 1rem; }
-  .voice-card .buttons button { min-width: 0; font-size: .82rem; }
+  .voice-card .buttons { position: static; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; padding: 0; background: transparent; border: 0; box-shadow: none; }
+  .voice-card .buttons #mic { grid-column: 1 / -1; min-height: 58px; font-size: 1.08rem; }
+  .voice-card .buttons button { min-width: 0; }
   .experiment-card .string-scene { height: 330px; }
   .experiment-card .friction-scene, .experiment-card .spring-scene { height: 260px; }
   .experiment-card .projectile-scene { height: 300px; }

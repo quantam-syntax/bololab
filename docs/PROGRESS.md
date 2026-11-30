@@ -28,6 +28,17 @@
 - Reordered the working screen so the live experiment and voice console lead, with the React sliders below them. Added a compact speak/watch/compare guide, clearer section labels, a larger simulation stage, and a visible listening state.
 - The local server returned HTTP 200 for `/` and `/style-v3.css`, and HTTP 404 for `/.env`. The browser access host was unavailable, so this revision has not had visual or microphone QA in this workspace. Ganesh should check desktop and phone before recording.
 - Reviewed current video agent tools: Brag makes a short code-driven launch clip, while demovie focuses on captures from a running app. The required hackathon video still needs a real working voice demonstration.
+## 2026-11-30 (Hrishi review & Docker verification)
+
+- Verified physics known values and Run A/B immutability (**44/44** checks), parser and intent-model safety (**85/85** checks), built-in deterministic tests in Node (**54/54**), and voice-data preparation tests (**4/4** in `tools/test_prepare_real_data.py`).
+- Verified `docker compose up` on Pop!_OS: built `bololab-bololab:latest` cleanly in 12.6s with no keys and served `http://localhost:8080` via `nginx:1.27-alpine`.
+- Opened `/tests.html` (**54/54 passed**) and `/integration.html` (**19/19 passed**) in a real browser against the live container.
+- Verified `/` in the live container: React panel loaded, Hanging block + string Run A (`12 N` pull / `15 N` strength) ended at `3.10 m`, and no-microphone fallback disabled **Speak** while text fallback (`"Run the experiment"`) and TTS succeeded.
+- Fixed a horizontal overflow on `#language` `<select>` inside `.voice-card` (`style-v2.css`) and confirmed the dropdown renders cleanly after rebuild.
+
+## 2026-11-30 layout integration
+
+- Merged Hrishi's documentation, Docker/browser verification, and language-selector width fix with the local UI revision. The narrow-screen fixed microphone dock was moved back into the voice card because it could cover the experiment and results while scrolling. React CDN fallback and legacy topic controls now receive separate grid rows so they cannot occupy the same space. Visual browser verification of this combined layout remains outstanding in this workspace.
 
 ## Decisions
 
