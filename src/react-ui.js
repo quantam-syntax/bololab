@@ -18,7 +18,13 @@
   function Control({ label, value, min, max, step, unit, field, topic }) {
     const rangeMax = Math.max(max, Number(value));
     const command = next => {
-      const phrase = field === 'friction'
+      const phrase = topic === 'dilution' && field === 'stock' ? `Set stock concentration to ${next} molar`
+        : topic === 'dilution' && field === 'stockVolume' ? `Set stock volume to ${next} milliliters`
+        : topic === 'dilution' && field === 'water' ? `Add ${next} milliliters of water`
+        : topic === 'buoyancy' && field === 'mass' ? `Set object mass to ${next} grams`
+        : topic === 'buoyancy' && field === 'volume' ? `Set object volume to ${next} cubic centimeters`
+        : topic === 'buoyancy' && field === 'liquidDensity' ? `Set liquid density to ${next} grams per cubic centimeter`
+        : field === 'friction'
         ? `Set friction to ${next}`
         : field === 'mass'
           ? `Set mass to ${next} kilograms`
@@ -57,10 +63,12 @@
     const string = lab.topic === 'string';
     const topic = lab.topic;
     const settings = lab.settings;
-    const prediction = ({string:window.BoloPhysics.simulateString,friction:window.BoloPhysics.simulate,projectile:window.BoloPhysics.simulateProjectile,spring:window.BoloPhysics.simulateSpring})[topic](settings);
+    const prediction = ({string:window.BoloPhysics.simulateString,friction:window.BoloPhysics.simulate,projectile:window.BoloPhysics.simulateProjectile,spring:window.BoloPhysics.simulateSpring,dilution:window.BoloExtraPhysics.simulateDilution,buoyancy:window.BoloExtraPhysics.simulateBuoyancy})[topic](settings);
     const nextRun = lab.runs.length === 0 ? 'Run A' : lab.runs.length === 1 ? 'Run B' : 'Start new pair';
     const send = (command, scroll = false) => window.BoloLabTest.handle(command, scroll ? 'react' : undefined);
-    const outcome = topic === 'projectile' ? `Projectile lands ${prediction.range.toFixed(2)} m away`
+    const outcome = topic === 'dilution' ? `Final concentration ${prediction.concentration.toFixed(2)} M in ${prediction.totalVolume.toFixed(0)} mL`
+      : topic === 'buoyancy' ? `Block ${prediction.behavior}${prediction.sinks ? '' : ` · ${(prediction.submergedFraction * 100).toFixed(0)}% submerged`}`
+      : topic === 'projectile' ? `Projectile lands ${prediction.range.toFixed(2)} m away`
       : topic === 'spring' ? `One oscillation takes ${prediction.period.toFixed(2)} s`
       : string
       ? prediction.broken
@@ -72,9 +80,11 @@
       string:[['Pull force','pull',0,30,1,'N'],['String strength','strength',0,30,1,'N'],['Block mass','mass',0.5,5,0.5,'kg']],
       friction:[['Applied force','force',0,20,1,'N'],['Friction coefficient','friction',0,1,0.1,'μ']],
       projectile:[['Launch speed','speed',1,30,1,'m/s'],['Launch angle','angle',0,90,1,'°']],
-      spring:[['Mass','mass',0.5,5,0.5,'kg'],['Spring stiffness','stiffness',1,30,1,'N/m'],['Amplitude','amplitude',0.1,2,0.1,'m']]
+      spring:[['Mass','mass',0.5,5,0.5,'kg'],['Spring stiffness','stiffness',1,30,1,'N/m'],['Amplitude','amplitude',0.1,2,0.1,'m']],
+      dilution:[['Stock concentration','stock',0.1,2,0.1,'M'],['Stock volume','stockVolume',10,100,10,'mL'],['Added water','water',0,400,10,'mL']],
+      buoyancy:[['Object mass','mass',1,500,1,'g'],['Object volume','volume',10,500,10,'cm³'],['Liquid density','liquidDensity',0.5,2,0.1,'g/cm³']]
     };
-    const topicNames = {string:'Hanging string',friction:'Force + friction',projectile:'Projectile',spring:'Spring + mass'};
+    const topicNames = {string:'Hanging string',friction:'Force + friction',projectile:'Projectile',spring:'Spring + mass',dilution:'Dilution',buoyancy:'Buoyancy'};
 
     return h('section', { className: 'react-panel', 'aria-label': 'Interactive physics controls' },
       h('div', { className: 'react-panel-top' },
@@ -101,7 +111,13 @@
       ),
       h('div', { className: 'react-presets', 'aria-label': 'Try an example' },
         h('span', null, 'Try a change:'),
-        topic === 'projectile' ? [
+        topic === 'dilution' ? [
+          h('button', { type:'button', key:'dry', onClick:()=>send('Add 0 milliliters of water',true) }, 'No added water'),
+          h('button', { type:'button', key:'dilute', onClick:()=>send('Add 400 milliliters of water',true) }, 'Add 400 mL water')
+        ] : topic === 'buoyancy' ? [
+          h('button', { type:'button', key:'float', onClick:()=>send('Set object mass to 60 grams',true) }, 'Floats · 60 g'),
+          h('button', { type:'button', key:'sink', onClick:()=>send('Set object mass to 120 grams',true) }, 'Sinks · 120 g')
+        ] : topic === 'projectile' ? [
           h('button', { type:'button', key:'45', onClick:()=>send('Set angle to 45 degrees',true) }, '45° launch'),
           h('button', { type:'button', key:'30', onClick:()=>send('Set angle to 30 degrees',true) }, '30° launch')
         ] : topic === 'spring' ? [

@@ -66,6 +66,8 @@
   test('Stiffer spring halves the period',close(springB.period,Math.PI/2)&&close(BoloPhysics.compareSpring(springA,springB).periodDifference,-Math.PI/2));
   test('Spring run keeps original stiffness',springA.settings.stiffness===4&&springB.settings.stiffness===16);
   test('Invalid spring mass is rejected',(()=>{try{BoloPhysics.simulateSpring({...BoloPhysics.SPRING_DEFAULTS,mass:0});return false;}catch{return true;}})());
+  for (const result of BoloExtraPhysicsChecks.run()) test(result.name, result.pass);
+  for (const result of BoloExtraCommandChecks) test(result.name, result.pass);
   const node=document.getElementById('results');
   for(const result of results){const p=document.createElement('p');p.textContent=`${result.pass?'PASS':'FAIL'} — ${result.name}`;p.style.color=result.pass?'#155840':'#a01818';node.appendChild(p);}
   const summary=document.createElement('strong');summary.textContent=`${results.filter(r=>r.pass).length}/${results.length} passed`;node.prepend(summary);

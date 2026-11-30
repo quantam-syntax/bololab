@@ -84,6 +84,40 @@
       check('Spring period halves when stiffness quadruples',springRuns.runs.length===2
         && close(springRuns.runs[1].period,springRuns.runs[0].period/2));
       check('Spring comparison shows calculated change',lab.getElementById('comparison').textContent.includes('1.57 s shorter'));
+      api.handle('Open dilution topic');
+      check('Voice command opens dilution and clears old runs', api.getState().topic === 'dilution' && api.getState().runs.length === 0);
+      api.handle('Run');
+      api.handle('Add 400 milliliters of water');
+      check('Dilution preview keeps A frozen and marks final beaker level', api.getState().runs.length === 1
+        && close(api.getState().runs[0].concentration, 1)
+        && lab.getElementById('beaker-target').style.bottom === '100%');
+      api.handle('Run again and compare');
+      const dilutionRuns = api.getState();
+      check('Dilution comparison uses 1.00 M and 0.20 M', dilutionRuns.runs.length === 2
+        && close(dilutionRuns.runs[1].concentration, 0.2)
+        && lab.getElementById('comparison').textContent.includes('0.80 M lower'));
+      api.handle('Increase water');
+      check('Ambiguous water request changes nothing', api.getState().settings.water === 400);
+      api.handle('No, add 200 milliliters');
+      check('Water correction changes only water', api.getState().settings.water === 200
+        && api.getState().settings.stock === 1);
+      api.handle('Open buoyancy topic');
+      api.handle('Run');
+      api.handle('Set object mass to 120 grams');
+      check('Buoyancy preview keeps A and marks a sinking endpoint', api.getState().runs.length === 1
+        && close(api.getState().runs[0].submergedFraction, 0.6)
+        && lab.getElementById('buoyancy-ghost').style.bottom === '20px');
+      api.handle('Run again and compare');
+      const buoyancyRuns = api.getState();
+      check('Buoyancy comparison reflects float then sink', buoyancyRuns.runs.length === 2
+        && buoyancyRuns.runs[0].behavior === 'floats'
+        && buoyancyRuns.runs[1].behavior === 'sinks'
+        && lab.getElementById('comparison').textContent.includes('Run B sinks'));
+      api.handle('Increase mass');
+      check('Ambiguous mass request changes nothing', api.getState().settings.mass === 120);
+      api.handle('No, mass 80 grams');
+      check('Buoyancy correction keeps liquid density', api.getState().settings.mass === 80
+        && api.getState().settings.liquidDensity === 1);
       api.chooseTopic('friction');
       api.handle('gharsan ko 0.4 kar do');
       check('Learned Hinglish phrase changes friction', api.getState().settings.friction===0.4);

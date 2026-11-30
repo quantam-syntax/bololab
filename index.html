@@ -79,12 +79,27 @@
         <div class="spring-wall"></div><div id="spring-coil" class="spring-coil" aria-hidden="true"></div>
         <div id="spring-block" class="scene-block">1 kg</div><div class="spring-equilibrium" aria-hidden="true">equilibrium</div>
       </div>
+      <div id="dilution-scene" class="scene dilution-scene" role="img" aria-label="Animated idealised dilution in a beaker" hidden>
+        <div class="dilution-caption">Add water → concentration falls</div>
+        <div class="pour-stream" id="pour-stream" aria-hidden="true"></div>
+        <div class="beaker" aria-hidden="true"><div id="beaker-liquid" class="beaker-liquid"></div><div id="beaker-target" class="beaker-target"></div><div class="beaker-scale"><span>500 mL</span><span>250 mL</span><span>0 mL</span></div></div>
+        <div class="scene-key">Colour shows relative concentration; height shows total volume.</div>
+      </div>
+      <div id="buoyancy-scene" class="scene buoyancy-scene" role="img" aria-label="Animated idealised block floating or sinking in liquid" hidden>
+        <div class="buoyancy-caption">Object density versus liquid density</div>
+        <div class="buoyancy-water" aria-hidden="true"></div>
+        <div class="buoyancy-surface" aria-hidden="true"></div>
+        <div id="buoyancy-ghost" class="buoyancy-ghost" aria-hidden="true"></div>
+        <div id="buoyancy-block" class="buoyancy-block" aria-hidden="true">block</div>
+        <div class="buoyancy-floor" aria-hidden="true"></div>
+        <div class="scene-key">The motion illustrates equilibrium; it is not a timed fluid model.</div>
+      </div>
       <div class="motion-hud">
         <strong id="motion-readout" aria-live="off">Current height: 2.00 m</strong>
         <button id="replay" type="button" class="quiet" disabled aria-label="Replay latest run animation">↻ Replay latest run</button>
       </div>
-      <div class="force-flow" aria-label="Calculated motion factors">
-        <h3>Why it moves</h3>
+      <div class="force-flow" aria-label="Calculated factors">
+        <h3>Why it changes</h3>
         <div class="force-row"><span id="force-one-label">↑ Pull</span><div class="force-track"><div id="force-one-bar" class="force-fill pull-fill"></div></div><strong id="force-one-value">12.00 N</strong></div>
         <div class="force-row"><span id="force-two-label">↓ Weight</span><div class="force-track"><div id="force-two-bar" class="force-fill weight-fill"></div></div><strong id="force-two-value">9.80 N</strong></div>
         <p id="force-explanation">Pull exceeds weight, so the intact block rises. The string holds up to 15.00 N.</p>
@@ -98,6 +113,8 @@
       <button id="topic-friction" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">▰</span><span><strong>Force + friction</strong><small>How far will it slide?</small></span></button>
       <button id="topic-projectile" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">↗</span><span><strong>Projectile motion</strong><small>How far will it fly?</small></span></button>
       <button id="topic-spring" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">〰</span><span><strong>Spring + mass</strong><small>How fast will it oscillate?</small></span></button>
+      <button id="topic-dilution" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">◒</span><span><strong>Chemistry: dilution</strong><small>How much does concentration fall?</small></span></button>
+      <button id="topic-buoyancy" type="button" class="topic-card" aria-pressed="false"><span class="topic-icon" aria-hidden="true">≈</span><span><strong>Density + buoyancy</strong><small>Will the block float or sink?</small></span></button>
     </section>
     <section class="card results-card" aria-labelledby="results-title">
       <div class="section-head"><div><p class="panel-kicker">THE EVIDENCE</p><h2 id="results-title">Results</h2></div><button id="restart" type="button" class="quiet">Restart lab</button></div>
@@ -114,7 +131,9 @@
     <footer><p>Speech recognition support varies by browser and device and may require a network connection. The app uses the browser Web Speech API, not Wispr Flow. <a href="docs/VOICE_AND_ACCESSIBILITY.md">Voice details</a> · <a href="README.md">Project README</a></p></footer>
   </main>
   <script src="src/physics.js"></script>
+  <script src="src/extra-physics.js"></script>
   <script src="src/commands.js"></script>
+  <script src="src/extra-commands.js"></script>
   <script src="src/intent-model.js"></script>
   <script src="src/app.js"></script>
   <script src="src/react-loader.js"></script>

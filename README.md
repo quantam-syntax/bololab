@@ -1,6 +1,6 @@
 # BoloLab
 
-BoloLab is a voice-first, animated physics prototype for the Scaler × Wispr Flow “India Runs on Voice” hackathon. Choose **Hanging block + string**, **Force + friction**, **Projectile motion**, or **Spring + mass**; change a variable, watch the calculated motion, and compare two saved runs. A React control panel adds sliders, presets and Run/Compare buttons; deterministic physics and animation remain local JavaScript. A small supervised intent classifier handles selected Hinglish phrases missed by the strict parser. It has English, Hindi and experimental Hinglish choices plus a text fallback. Speech recognition depends on the browser and device; one user reported that the spoken Hinglish force change, animation and Run A/B comparison worked on their device. Broader microphone support is unverified.
+BoloLab is a voice-first, animated science prototype for the Scaler × Wispr Flow “India Runs on Voice” hackathon. Choose **Hanging block + string**, **Force + friction**, **Projectile motion**, **Spring + mass**, **Chemistry: dilution**, or **Density + buoyancy**; change a variable, watch the calculated visual state, and compare two saved runs. A React control panel adds sliders, presets and Run/Compare buttons; deterministic calculation and animation remain local JavaScript. A small supervised intent classifier handles selected Hinglish phrases missed by the strict parser in the original physics labs. It has English, Hindi and experimental Hinglish choices plus a text fallback. Speech recognition depends on the browser and device; one user reported that the spoken Hinglish force change, animation and Run A/B comparison worked on their device. Broader microphone support, including the two new labs, is unverified.
 
 ## Run without keys
 
@@ -47,6 +47,12 @@ Choose **Projectile motion**, or type `Open projectile topic`. Run the default 1
 
 Choose **Spring + mass**, or type `Open spring topic`. Run with the default 1 kg mass, 4 N/m stiffness and 0.5 m amplitude. Type `Set stiffness to 16`, then `Run again and compare`. The idealised undamped period changes from **3.14 s** to **1.57 s**. The block animates two cycles using `x(t) = A cos(√(k/m)t)`.
 
+## Try dilution and buoyancy
+
+Choose **Chemistry: dilution** or type `Open dilution topic`. With 1 M stock solution and 100 mL stock volume, run A at 0 mL added water (1.00 M), then type `Add 400 milliliters of water` and `Run again and compare`. Run B is 0.20 M, 0.80 M lower. The beaker height and colour use the same calculated intermediate state. This model assumes additive volumes, instant uniform mixing and no chemical reaction. It is not wet-lab guidance.
+
+Choose **Density + buoyancy** or type `Open buoyancy topic`. A 60 g, 100 cm³ uniform block in a liquid of density 1 g/cm³ floats with 60% submerged. Type `Set object mass to 120 grams`, run A (sinks), then `No, object mass 60 grams` and run B (floats). The visible waterline and block endpoint represent idealised equilibrium, not a timed fluid simulation. A block sinks when its density exceeds the liquid density; otherwise its submerged fraction is object density divided by liquid density. Both labs use strict deterministic commands with English, Hindi and Hinglish examples, correction and clarification. Their microphone behavior still needs a real browser/device check.
+
 The supervised intent model in `src/intent-model.js` trains locally from **25 authored command examples** and was checked against **five held-out examples**. It acts only when the strict parser returns unknown, and uncertain or invalid commands do not change settings. It is a small command classifier, not a physics tutor or custom speech recognizer. See [the ML decision](docs/ML_RL_DECISION.md).
 
 ## Train and evaluate command understanding
@@ -72,7 +78,7 @@ If the 8 GB GPU runs out of memory, rerun with `powershell.exe -NoProfile -Execu
 
 ## Test
 
-Open `http://localhost:8080/tests.html` for deterministic physics, parser and intent-model checks, then `http://localhost:8080/integration.html` for interaction checks in a real browser DOM. The integration page tests all four run pairs, correction, ambiguity, topic switching, learned Hinglish input and visible comparisons without using a microphone. For manual interaction and speech testing, follow [the test plan](docs/TEST_PLAN_AND_RESULTS.md). Voice input must be checked separately on an actual supported browser/device; these test pages do not prove microphone recognition works.
+Open `http://localhost:8080/tests.html` for deterministic physics, chemistry, buoyancy, parser and intent-model checks, then `http://localhost:8080/integration.html` for interaction checks in a real browser DOM. The integration page tests all six run pairs, correction, ambiguity, topic switching, learned Hinglish input and visible comparisons without using a microphone. The expanded suites passed 101/101 deterministic and 28/28 simulated-DOM interaction checks; the new labs have not yet had an independent real-browser or microphone pass. For manual interaction and speech testing, follow [the test plan](docs/TEST_PLAN_AND_RESULTS.md).
 
 ## Collect real voice commands
 
@@ -92,4 +98,4 @@ See [docs](docs/PROJECT_BRIEF.md) for scope, [voice and accessibility](docs/VOIC
 
 The text-readable [Round 2 pitch deck](output/pdf/BoloLab-pitch-deck.pdf) is included for review and upload. It is not a submitted deck until the team uploads it through the dashboard.
 
-No secrets are needed. This local folder is not yet a public GitHub repository, and no video, deployment, or submission is claimed.
+No secrets are needed. Public GitHub availability, video upload, deployment and dashboard submission still need team verification.

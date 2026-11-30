@@ -6,7 +6,7 @@ $siteRoot = [System.IO.Path]::GetFullPath($PSScriptRoot)
 $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $Port)
 $allowedNames = @(
     'index.html', 'style.css', 'style-v2.css', 'style-v3.css', 'collect.html', 'collect.css', 'README.md',
-    'tests.html', 'tests.js', 'integration.html', 'integration.js'
+    'tests.html', 'tests.js', 'extra-tests.js', 'extra-command-tests.js', 'integration.html', 'integration.js'
 )
 
 function Send-Response {

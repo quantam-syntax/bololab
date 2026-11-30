@@ -2,6 +2,8 @@
 
 **Status (2026-11-30):** production brief prepared; no Brag video has been rendered or approved. This is a short promotional opening, separate from the required YouTube demo that must show the real app working in no more than three minutes.
 
+The **paste-ready command and shot script** are in [BRAG_PROMPT.md](BRAG_PROMPT.md). The new dilution and buoyancy labs are implemented but awaiting independent browser/device review, so the Brag story remains the already user-reported Force + friction voice journey.
+
 ## One-sentence story
 
 A student says a physics change in Hinglish, sees the calculated block move, then compares two real saved runs. BoloLab makes that cause and effect visible and spoken back.
@@ -9,7 +11,7 @@ A student says a physics change in Hinglish, sees the calculated block move, the
 ## Source and truth rules
 
 - Use the public-only `submission/` app code as the Brag source. Do not scan or display `data/private/`, voice exports, model checkpoints, secrets, or unrelated desktop files.
-- Show actual app UI or explicitly labelled concept graphics. Do not recreate a fake transcript, invented run result, fake learning outcome, or unimplemented chemistry lab.
+- Show actual app UI or explicitly labelled concept graphics. Do not recreate a fake transcript, invented run result, fake learning outcome, or an unverified new lab.
 - Use only the user's own physical-project photo/clip if they supply it and confirm what it shows. If none is available, use app visuals only. Do not label stock or generated imagery as the user's project.
 - Show a short, legible Hinglish example and the resulting animation. Any number in the final video must match the actual recorded app state. The default friction example is 5 N force, mass 1 kg, two seconds, friction 0.2 versus 0.4: 6.08 m versus 2.16 m, but recheck visible values in the selected footage before rendering.
 - The browser microphone uses Web Speech recognition. Wispr Flow Pro is a building tool, not the app's speech API. Do not say the app is powered by Wispr or that the experimental MuRIL checkpoint runs in production.

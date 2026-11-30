@@ -6,7 +6,9 @@
     string: BoloPhysics.STRING_DEFAULTS,
     friction: BoloPhysics.DEFAULTS,
     projectile: BoloPhysics.PROJECTILE_DEFAULTS,
-    spring: BoloPhysics.SPRING_DEFAULTS
+    spring: BoloPhysics.SPRING_DEFAULTS,
+    dilution: BoloExtraPhysics.DILUTION_DEFAULTS,
+    buoyancy: BoloExtraPhysics.BUOYANCY_DEFAULTS
   })[topic];
   const state = {
     topic: 'string',
@@ -87,17 +89,21 @@
 
   function currentPrediction() {
     return ({ string: BoloPhysics.simulateString, friction: BoloPhysics.simulate,
-      projectile: BoloPhysics.simulateProjectile, spring: BoloPhysics.simulateSpring })[state.topic](state.settings);
+      projectile: BoloPhysics.simulateProjectile, spring: BoloPhysics.simulateSpring,
+      dilution: BoloExtraPhysics.simulateDilution, buoyancy: BoloExtraPhysics.simulateBuoyancy })[state.topic](state.settings);
   }
 
   function outcome(run) {
     if (state.topic === 'projectile') return `range ${fmt(run.range)} m, peak height ${fmt(run.maxHeight)} m, flight time ${fmt(run.flightTime)} s.`;
     if (state.topic === 'spring') return `period ${fmt(run.period)} s; position after 1 s ${fmt(run.position)} m from equilibrium.`;
+    if (state.topic === 'dilution') return `total volume ${fmt(run.totalVolume)} mL; concentration ${fmt(run.concentration)} M.`;
+    if (state.topic === 'buoyancy') return `the block ${run.behavior === 'floats' ? `floats ${fmt(run.submergedFraction * 100)}% submerged` : run.behavior === 'neutral' ? 'is neutrally buoyant' : 'sinks to the bottom'}; object density ${fmt(run.objectDensity)} g/cm³.`;
     return state.topic === 'string' ? stringSummary(run) : `distance ${fmt(run.distance)} m.`;
   }
 
   function metric(run) {
-    return state.topic === 'projectile' ? run.range : state.topic === 'spring' ? run.period
+    return state.topic === 'dilution' ? run.concentration : state.topic === 'buoyancy' ? run.submergedFraction * 100
+      : state.topic === 'projectile' ? run.range : state.topic === 'spring' ? run.period
       : state.topic === 'string' ? run.finalHeight : run.distance;
   }
 
@@ -117,6 +123,23 @@
   function comparisonText(hindi = false) {
     if (state.runs.length < 2) {
       return hindi ? 'तुलना के लिए प्रयोग दो बार चलाएं।' : 'Run the experiment twice before comparing.';
+    }
+    if (state.topic === 'dilution') {
+      const [a, b] = state.runs;
+      const difference = BoloExtraPhysics.compareDilution(a, b).concentrationDifference;
+      if (Math.abs(difference) < 1e-9) return hindi
+        ? `दोनों रन में सांद्रता ${fmt(a.concentration)} मोलर है।`
+        : `Both runs ended at ${fmt(a.concentration)} M.`;
+      return hindi
+        ? `रन A में ${fmt(a.concentration)} मोलर और रन B में ${fmt(b.concentration)} मोलर है। रन B ${fmt(Math.abs(difference))} मोलर ${difference < 0 ? 'कम' : 'अधिक'} है।`
+        : `Run A: ${fmt(a.concentration)} M; Run B: ${fmt(b.concentration)} M. B is ${fmt(Math.abs(difference))} M ${difference < 0 ? 'lower' : 'higher'} than A.`;
+    }
+    if (state.topic === 'buoyancy') {
+      const [a, b] = state.runs;
+      const difference = BoloExtraPhysics.compareBuoyancy(a, b);
+      return hindi
+        ? `रन A में ब्लॉक ${a.behavior === 'sinks' ? 'डूबा' : 'तैरा'}; रन B में ${b.behavior === 'sinks' ? 'डूबा' : 'तैरा'}। घनत्व ${fmt(a.objectDensity)} से ${fmt(b.objectDensity)} ग्राम प्रति घन सेंटीमीटर हुआ।`
+        : `Run A ${a.behavior} (${fmt(a.submergedFraction * 100)}% submerged); Run B ${b.behavior} (${fmt(b.submergedFraction * 100)}% submerged). Object density changed by ${fmt(difference.densityDifference)} g/cm³.`;
     }
     if (state.topic === 'projectile') {
       const difference = BoloPhysics.compareProjectile(...state.runs).rangeDifference;
@@ -189,12 +212,53 @@
     $('motion-readout').textContent = `Position: ${fmt(position)} m from equilibrium; period ${fmt(run.period)} s`;
   }
 
+  function paintDilution(run, progress) {
+    const at = BoloExtraPhysics.dilutionState(run, progress);
+    $('beaker-liquid').style.height = `${at.volume / 500 * 100}%`;
+    const strength = at.concentration / run.settings.stock;
+    $('beaker-liquid').style.backgroundColor = `rgba(21, 128, 184, ${0.27 + strength * 0.68})`;
+    $('pour-stream').classList.toggle('active', run.settings.water > 0 && progress > 0 && progress < 1);
+    $('motion-readout').textContent = `Volume: ${fmt(at.volume)} mL · concentration: ${fmt(at.concentration)} M`;
+  }
+
+  function paintBuoyancy(run, progress) {
+    const at = BoloExtraPhysics.buoyancyState(run, progress);
+    const bottom = 210 - 72 * at.submergedFraction - 118 * at.depthFraction;
+    $('buoyancy-block').style.bottom = `${bottom}px`;
+    $('motion-readout').textContent = run.sinks
+      ? `Object density: ${fmt(run.objectDensity)} g/cm³ · sinking illustration ${fmt(progress * 100)}%`
+      : `Object density: ${fmt(run.objectDensity)} g/cm³ · submerged ${fmt(at.submergedFraction * 100)}%`;
+  }
+
   function setFrictionScale(distance) {
     state.visualScale = Math.max(10, Math.ceil(distance / 5) * 5);
     $('slide-scale').textContent = `${state.visualScale} m`;
   }
 
   function showForceFlow(predicted) {
+    if (state.topic === 'dilution') {
+      $('force-one-label').textContent = 'Stock';
+      $('force-two-label').textContent = 'After water';
+      $('force-one-value').textContent = `${fmt(predicted.settings.stock)} M`;
+      $('force-two-value').textContent = `${fmt(predicted.concentration)} M`;
+      $('force-one-bar').style.width = '100%';
+      $('force-two-bar').style.width = `${predicted.concentration / predicted.settings.stock * 100}%`;
+      $('force-explanation').textContent = `The dissolved amount stays the same. ${fmt(predicted.settings.water)} mL water raises total volume to ${fmt(predicted.totalVolume)} mL, so concentration becomes ${fmt(predicted.concentration)} M.`;
+      return;
+    }
+    if (state.topic === 'buoyancy') {
+      const scale = Math.max(predicted.weight, predicted.maxBuoyantForce);
+      $('force-one-label').textContent = '↓ Weight';
+      $('force-two-label').textContent = '↑ Max buoyancy';
+      $('force-one-value').textContent = `${fmt(predicted.weight)} N`;
+      $('force-two-value').textContent = `${fmt(predicted.maxBuoyantForce)} N`;
+      $('force-one-bar').style.width = `${predicted.weight / scale * 100}%`;
+      $('force-two-bar').style.width = `${predicted.maxBuoyantForce / scale * 100}%`;
+      $('force-explanation').textContent = predicted.sinks
+        ? `Weight exceeds the largest possible buoyant force, so the block sinks in this idealised model.`
+        : `The block can displace enough liquid to balance its weight; ${fmt(predicted.submergedFraction * 100)}% is submerged at equilibrium.`;
+      return;
+    }
     if (state.topic === 'projectile') {
       $('force-one-label').textContent = '→ Speed';
       $('force-two-label').textContent = '↑ Speed';
@@ -241,6 +305,19 @@
 
   function showSteps(predicted) {
     const settings = predicted.settings;
+    if (state.topic === 'dilution' || state.topic === 'buoyancy') {
+      const steps = state.topic === 'dilution'
+        ? [`Start with ${fmt(settings.stockVolume)} mL at ${fmt(settings.stock)} M.`,
+          `Add ${fmt(settings.water)} mL water; idealised total volume is ${fmt(predicted.totalVolume)} mL.`,
+          `Concentration = stock × stock volume ÷ total volume = ${fmt(predicted.concentration)} M.`]
+        : [`Object density = ${fmt(settings.mass)} g ÷ ${fmt(settings.volume)} cm³ = ${fmt(predicted.objectDensity)} g/cm³.`,
+          `Liquid density is ${fmt(settings.liquidDensity)} g/cm³; maximum buoyancy is ${fmt(predicted.maxBuoyantForce)} N.`,
+          predicted.sinks ? 'Object density exceeds liquid density, so the block sinks.' : `The block ${predicted.behavior}; ${fmt(predicted.submergedFraction * 100)}% is submerged at equilibrium.`];
+      const list = $('visual-steps');
+      list.replaceChildren();
+      for (const step of steps) { const item = document.createElement('li'); item.textContent = step; list.appendChild(item); }
+      return;
+    }
     const steps = state.topic === 'projectile'
       ? [
         `Launch at ${fmt(settings.speed)} m/s and ${fmt(settings.angle)}° above horizontal.`,
@@ -292,6 +369,16 @@
       paintFriction(0);
       $('slide-ghost').style.left = `${5 + Math.min(predicted.distance / state.visualScale, 1) * 65}%`;
       $('visual-status').textContent = `Preview: the block will travel ${fmt(predicted.distance)} m. The dashed block marks the predicted finish on a ${state.visualScale} m scale.`;
+    } else if (state.topic === 'dilution') {
+      paintDilution(predicted, 0);
+      $('beaker-target').style.bottom = `${predicted.totalVolume / 500 * 100}%`;
+      $('dilution-scene').setAttribute('aria-label', `Idealised dilution: ${fmt(predicted.totalVolume)} millilitres at ${fmt(predicted.concentration)} molar concentration.`);
+      $('visual-status').textContent = `Preview: add ${fmt(predicted.settings.water)} mL water to reach ${fmt(predicted.concentration)} M. The dashed line marks final volume.`;
+    } else if (state.topic === 'buoyancy') {
+      paintBuoyancy(predicted, 0);
+      $('buoyancy-ghost').style.bottom = `${210 - 72 * predicted.submergedFraction - (predicted.sinks ? 118 : 0)}px`;
+      $('buoyancy-scene').setAttribute('aria-label', `Idealised buoyancy: object density ${fmt(predicted.objectDensity)} grams per cubic centimetre; block ${predicted.behavior}.`);
+      $('visual-status').textContent = `Preview: the block ${predicted.behavior}; ${fmt(predicted.submergedFraction * 100)}% submerged at equilibrium. Dashed outline marks the result.`;
     } else if (state.topic === 'projectile') {
       paintProjectile(predicted, 0);
       const scaleX = Math.max(12, Math.ceil(predicted.range / 5) * 5);
@@ -318,11 +405,17 @@
       $('slide-ghost').style.left = `${5 + Math.min(run.distance / state.visualScale, 1) * 65}%`;
     } else if (state.topic === 'string') {
       $('ghost-block').style.bottom = `${12 + run.finalHeight / 4 * 244}px`;
+    } else if (state.topic === 'dilution') {
+      $('beaker-target').style.bottom = `${run.totalVolume / 500 * 100}%`;
+    } else if (state.topic === 'buoyancy') {
+      $('buoyancy-ghost').style.bottom = `${210 - 72 * run.submergedFraction - (run.sinks ? 118 : 0)}px`;
     }
     if (state.topic === 'string') paintString(run.settings.initialHeight, run.broken);
     else if (state.topic === 'friction') paintFriction(0);
     else if (state.topic === 'projectile') paintProjectile(run, 0);
-    else paintSpring(run, 0);
+    else if (state.topic === 'spring') paintSpring(run, 0);
+    else if (state.topic === 'dilution') paintDilution(run, 0);
+    else paintBuoyancy(run, 0);
     $('visual-status').textContent = preview
       ? `Animating a preview: ${outcome(run)} Say Run to save this result.`
       : `${replay ? 'Replaying saved' : 'Playing'} Run ${label}: ${outcome(run)}`;
@@ -330,7 +423,9 @@
       if (state.topic === 'string') paintString(run.finalHeight, run.broken);
       else if (state.topic === 'friction') paintFriction(run.distance);
       else if (state.topic === 'projectile') paintProjectile(run, run.flightTime);
-      else paintSpring(run, run.period * 2);
+      else if (state.topic === 'spring') paintSpring(run, run.period * 2);
+      else if (state.topic === 'dilution') paintDilution(run, 1);
+      else paintBuoyancy(run, 1);
       $('visual-status').textContent = preview
         ? `Preview finished: ${outcome(run)} Say Run to save it.`
         : `Run ${label} finished: ${outcome(run)}`;
@@ -349,8 +444,12 @@
         paintFriction(distance);
       } else if (state.topic === 'projectile') {
         paintProjectile(run, progress * run.flightTime);
-      } else {
+      } else if (state.topic === 'spring') {
         paintSpring(run, progress * run.period * 2);
+      } else if (state.topic === 'dilution') {
+        paintDilution(run, progress);
+      } else {
+        paintBuoyancy(run, progress);
       }
       if (progress < 1) state.animation = window.requestAnimationFrame(frame);
       else {
@@ -378,6 +477,10 @@
       }
       const lines = state.topic === 'projectile'
         ? [`Launch speed: ${fmt(run.settings.speed)} m/s`, `Angle: ${fmt(run.settings.angle)}°`, `Range: ${fmt(run.range)} m`, `Peak height: ${fmt(run.maxHeight)} m`, `Flight time: ${fmt(run.flightTime)} s`]
+        : state.topic === 'dilution'
+          ? [`Stock: ${fmt(run.settings.stock)} M`, `Stock volume: ${fmt(run.settings.stockVolume)} mL`, `Water added: ${fmt(run.settings.water)} mL`, `Total volume: ${fmt(run.totalVolume)} mL`, `Final concentration: ${fmt(run.concentration)} M`]
+        : state.topic === 'buoyancy'
+          ? [`Mass: ${fmt(run.settings.mass)} g`, `Volume: ${fmt(run.settings.volume)} cm³`, `Liquid density: ${fmt(run.settings.liquidDensity)} g/cm³`, `Object density: ${fmt(run.objectDensity)} g/cm³`, `Outcome: ${run.behavior}; ${fmt(run.submergedFraction * 100)}% submerged`]
         : state.topic === 'spring'
           ? [`Mass: ${fmt(run.settings.mass)} kg`, `Stiffness: ${fmt(run.settings.stiffness)} N/m`, `Amplitude: ${fmt(run.settings.amplitude)} m`, `Period: ${fmt(run.period)} s`, `Position after 1 s: ${fmt(run.position)} m`]
         : state.topic === 'string'
@@ -401,42 +504,46 @@
       }
       const value = metric(run);
       $(`bar-${key}`).style.width = `${value / maxValue * 100}%`;
-      $(`bar-${key}-label`).textContent = `${fmt(value)} ${state.topic === 'spring' ? 's' : 'm'}`;
+      $(`bar-${key}-label`).textContent = `${fmt(value)} ${{spring:'s',dilution:'M',buoyancy:'%'}[state.topic] || 'm'}`;
     });
     $('comparison').textContent = state.runs.length === 2
       ? comparisonText()
-      : ({string:'Run twice to compare final height.',friction:'Run twice to compare distance.',projectile:'Run twice to compare landing range.',spring:'Run twice to compare period.'})[state.topic];
+      : ({string:'Run twice to compare final height.',friction:'Run twice to compare distance.',projectile:'Run twice to compare landing range.',spring:'Run twice to compare period.',dilution:'Run twice to compare concentration.',buoyancy:'Run twice to compare float or sink outcomes.'})[state.topic];
     if (state.runs.length === 2) {
       const [a, b] = state.runs;
-      const names = ({string:['pull','strength','mass'],friction:['force','friction'],projectile:['speed','angle'],spring:['mass','stiffness','amplitude']})[state.topic];
+      const names = ({string:['pull','strength','mass'],friction:['force','friction'],projectile:['speed','angle'],spring:['mass','stiffness','amplitude'],dilution:['stock','stockVolume','water'],buoyancy:['mass','volume','liquidDensity']})[state.topic];
       const changed = names.filter(name => a.settings[name] !== b.settings[name]);
       $('physics-note').textContent = `Changed between runs: ${changed.join(' and ') || 'nothing'}. The comparison uses saved results, not guessed values.`;
     } else {
-      $('physics-note').textContent = ({string:'The animation follows calculated vertical position over one second.',friction:'Each run uses the same mass and time. Change one setting to see its effect.',projectile:'The ball follows the calculated parabolic trajectory until landing.',spring:'The block follows two calculated undamped cycles; compare the period.'})[state.topic];
+      $('physics-note').textContent = ({string:'The animation follows calculated vertical position over one second.',friction:'Each run uses the same mass and time. Change one setting to see its effect.',projectile:'The ball follows the calculated parabolic trajectory until landing.',spring:'The block follows two calculated undamped cycles; compare the period.',dilution:'Beaker height and colour follow calculated volume and concentration; mixing is idealised.',buoyancy:'Block motion is a visual transition to calculated equilibrium, not a timed fluid trajectory.'})[state.topic];
     }
   }
 
   function render() {
     const string = state.topic === 'string';
     const topic = state.topic;
-    for (const key of ['string','friction','projectile','spring']) {
+    for (const key of ['string','friction','projectile','spring','dilution','buoyancy']) {
       $(`topic-${key}`).classList.toggle('active', topic === key);
       $(`topic-${key}`).setAttribute('aria-pressed', String(topic === key));
       $(`${key}-scene`).hidden = topic !== key;
     }
     $('setting-three-wrap').hidden = topic === 'friction' || topic === 'projectile';
-    $('experiment-title').textContent = ({string:'Hanging block + string',friction:'Force + friction',projectile:'Projectile motion',spring:'Spring + mass'})[topic];
+    $('experiment-title').textContent = ({string:'Hanging block + string',friction:'Force + friction',projectile:'Projectile motion',spring:'Spring + mass',dilution:'Chemistry: dilution',buoyancy:'Density + buoyancy'})[topic];
     $('assumptions').textContent = ({
       string:'A block begins 2 m above the floor. A string pulls upward for 1 second. Gravity is 9.8 m/s². If pull exceeds string strength, it snaps immediately and the block falls. Floor and ceiling are 4 m apart. The rope acts like an ideal winch while intact.',
       friction:'A 1 kg block starts at rest on a level surface. A constant force acts for 2 seconds. Gravity is 9.8 m/s². Friction is μ × mass × gravity; the block stays still if force cannot overcome friction. μ is between 0 and 1.',
       projectile:'Launch from ground level with no air drag. Gravity is 9.8 m/s². Set speed in m/s and angle above horizontal from 0° to 90°. The ball follows a calculated parabola until it returns to ground.',
-      spring:'A mass attached to an ideal horizontal spring is released from rest at the chosen displacement. No damping or friction. Stiffness is in N/m; the animation shows two full calculated cycles.'
+      spring:'A mass attached to an ideal horizontal spring is released from rest at the chosen displacement. No damping or friction. Stiffness is in N/m; the animation shows two full calculated cycles.',
+      dilution:'Idealised mixing: stock solution and added water have additive volumes, mix instantly and uniformly, and do not react. Concentration is in mol/L (M); volumes are in mL. The colour is an illustration of relative concentration.',
+      buoyancy:'Idealised equilibrium of a uniform block in a still liquid. Mass is in g, volume in cm³ and density in g/cm³. A denser block sinks; the animation illustrates the final state, not real-time fluid motion.'
     })[topic];
     const cards = {
       string:[['Pull force',`${fmt(state.settings.pull)} N`],['String strength',`${fmt(state.settings.strength)} N`],['Block mass',`${fmt(state.settings.mass)} kg`]],
       friction:[['Applied force',`${fmt(state.settings.force)} N`],['Friction coefficient (μ)',fmt(state.settings.friction)]],
       projectile:[['Launch speed',`${fmt(state.settings.speed)} m/s`],['Launch angle',`${fmt(state.settings.angle)}°`]],
-      spring:[['Mass',`${fmt(state.settings.mass)} kg`],['Spring stiffness',`${fmt(state.settings.stiffness)} N/m`],['Amplitude',`${fmt(state.settings.amplitude)} m`]]
+      spring:[['Mass',`${fmt(state.settings.mass)} kg`],['Spring stiffness',`${fmt(state.settings.stiffness)} N/m`],['Amplitude',`${fmt(state.settings.amplitude)} m`]],
+      dilution:[['Stock concentration',`${fmt(state.settings.stock)} M`],['Stock volume',`${fmt(state.settings.stockVolume)} mL`],['Water added',`${fmt(state.settings.water)} mL`]],
+      buoyancy:[['Object mass',`${fmt(state.settings.mass)} g`],['Object volume',`${fmt(state.settings.volume)} cm³`],['Liquid density',`${fmt(state.settings.liquidDensity)} g/cm³`]]
     }[topic];
     cards.forEach(([label,value], index) => {
       const suffix = ['one','two','three'][index];
@@ -445,11 +552,14 @@
     });
     if (string) $('string-block').textContent = `${fmt(state.settings.mass)} kg`;
     if (topic === 'spring') $('spring-block').textContent = `${fmt(state.settings.mass)} kg`;
+    if (topic === 'buoyancy') $('buoyancy-block').textContent = `${fmt(state.settings.mass)} g`;
     $('example-commands').textContent = ({
       string:'Try “Set pull to 12 newtons”, “Run”, “Set pull to 18 newtons”, then “Run again and compare”.',
       friction:'Try “Apply a force of five newtons”, “Run”, “Set friction to 0.4”, then “Run again and compare”.',
       projectile:'Try “Set angle to 45 degrees”, “Run”, “Set angle to 30 degrees”, then “Run again and compare”.',
-      spring:'Try “Set stiffness to 4”, “Run”, “Set stiffness to 16”, then “Run again and compare”.'
+      spring:'Try “Set stiffness to 4”, “Run”, “Set stiffness to 16”, then “Run again and compare”.',
+      dilution:'Try “Add 0 milliliters of water”, “Run”, “Add 400 milliliters of water”, then “Run again and compare”.',
+      buoyancy:'Try “Set object mass to 60 grams”, “Run”, “Set object mass to 120 grams”, then “Run again and compare”.'
     })[topic];
     renderResults();
     showPreview();
@@ -463,8 +573,8 @@
     render();
     notifyState();
     respond(
-      `${({string:'Hanging block and string',friction:'Force and friction',projectile:'Projectile motion',spring:'Spring and mass'})[topic]} topic selected. Previous runs cleared.`,
-      `${({string:'लटकता ब्लॉक और डोरी',friction:'बल और घर्षण',projectile:'प्रक्षेप्य गति',spring:'स्प्रिंग और द्रव्यमान'})[topic]} प्रयोग चुना गया। पुराने रन साफ़ हुए।`
+      `${({string:'Hanging block and string',friction:'Force and friction',projectile:'Projectile motion',spring:'Spring and mass',dilution:'Chemistry dilution',buoyancy:'Density and buoyancy'})[topic]} topic selected. Previous runs cleared.`,
+      `${({string:'लटकता ब्लॉक और डोरी',friction:'बल और घर्षण',projectile:'प्रक्षेप्य गति',spring:'स्प्रिंग और द्रव्यमान',dilution:'घोल को पतला करना',buoyancy:'घनत्व और उत्प्लावन'})[topic]} प्रयोग चुना गया। पुराने रन साफ़ हुए।`
     );
   }
 
@@ -478,7 +588,8 @@
 
   function handle(raw, source) {
     $('transcript').textContent = raw;
-    let command = BoloCommands.parse(raw);
+    let command = BoloExtraCommands.parse(raw, state.topic);
+    if (command.type === 'unknown') command = BoloCommands.parse(raw);
     if (command.type === 'unknown' && window.BoloIntent) {
       const prediction = BoloIntent.predict(raw);
       if (prediction.confident) {
@@ -512,21 +623,33 @@
     if (command.type === 'set') {
       let field = command.field;
       if (state.topic === 'string' && field === 'force') field = 'pull';
-      const allowed = ({string:['pull','strength','mass'],friction:['force','friction'],projectile:['speed','angle'],spring:['mass','stiffness','amplitude']})[state.topic];
+      if (state.topic === 'buoyancy' && field === 'objectMass') field = 'mass';
+      const allowed = ({string:['pull','strength','mass'],friction:['force','friction'],projectile:['speed','angle'],spring:['mass','stiffness','amplitude'],dilution:['stock','stockVolume','water'],buoyancy:['mass','volume','liquidDensity']})[state.topic];
       if (!allowed.includes(field)) {
         respond(`This topic does not use ${field}. Choose a topic that uses it or name a visible setting.`, 'इस प्रयोग में यह मान नहीं है। दूसरा विषय चुनें या दिख रहा मान बताएं।');
         return;
       }
-      state.settings[field] = command.value;
+      const nextSettings = { ...state.settings, [field]: command.value };
+      if (state.topic === 'dilution' || state.topic === 'buoyancy') {
+        try {
+          (state.topic === 'dilution' ? BoloExtraPhysics.simulateDilution : BoloExtraPhysics.simulateBuoyancy)(nextSettings);
+        } catch {
+          respond('That value is outside this lab’s safe range. Please say a visible setting and valid number.', 'यह मान इस प्रयोग की सीमा से बाहर है। कृपया सही मान बताएं।');
+          return;
+        }
+      }
+      state.settings = nextSettings;
       render();
       notifyState();
       const values = Object.entries(state.settings)
         .filter(([key]) => allowed.includes(key))
-        .map(([key,value]) => `${key} ${fmt(value)}${({pull:' N',strength:' N',mass:' kg',force:' N',friction:'',speed:' m/s',angle:' degrees',stiffness:' N/m',amplitude:' m'})[key]}`)
+        .map(([key,value]) => `${key} ${fmt(value)}${({pull:' N',strength:' N',mass:state.topic === 'buoyancy' ? ' g' : ' kg',force:' N',friction:'',speed:' m/s',angle:' degrees',stiffness:' N/m',amplitude:' m',stock:' M',stockVolume:' mL',water:' mL',volume:' cm³',liquidDensity:' g/cm³'})[key]}`)
         .join(', ');
       const valuesHindi = state.topic === 'string'
         ? `खींच ${fmt(state.settings.pull)} न्यूटन, डोरी की ताकत ${fmt(state.settings.strength)} न्यूटन, वज़न ${fmt(state.settings.mass)} किलोग्राम`
         : state.topic === 'friction' ? `बल ${fmt(state.settings.force)} न्यूटन, घर्षण ${fmt(state.settings.friction)}`
+          : state.topic === 'dilution' ? `मूल सांद्रता ${fmt(state.settings.stock)} मोलर, मूल आयतन ${fmt(state.settings.stockVolume)} मिलीलीटर, पानी ${fmt(state.settings.water)} मिलीलीटर`
+            : state.topic === 'buoyancy' ? `ब्लॉक का द्रव्यमान ${fmt(state.settings.mass)} ग्राम, आयतन ${fmt(state.settings.volume)} घन सेंटीमीटर, तरल घनत्व ${fmt(state.settings.liquidDensity)} ग्राम प्रति घन सेंटीमीटर`
           : values;
       const predicted = currentPrediction();
       animateRun(predicted, null, false, true);
@@ -534,6 +657,8 @@
       const outcomeHindi = state.topic === 'string'
         ? `अनुमान: ${stringSummary(predicted, true)}`
         : state.topic === 'friction' ? `अनुमान: ब्लॉक ${fmt(predicted.distance)} मीटर चलेगा।`
+          : state.topic === 'dilution' ? `अनुमान: अंतिम सांद्रता ${fmt(predicted.concentration)} मोलर होगी।`
+            : state.topic === 'buoyancy' ? `अनुमान: ब्लॉक ${predicted.sinks ? 'डूबेगा' : 'तैरेगा'}।`
           : `अनुमान: ${outcome(predicted)}`;
       respond(`${field} set to ${command.value}. Current settings: ${values}. ${$('visual-status').textContent}`,
         `${field} ${command.value} किया। अभी ${valuesHindi}। ${outcomeHindi}`);
@@ -554,6 +679,8 @@
       const resultHindi = state.topic === 'string'
         ? stringSummary(run, true)
         : state.topic === 'friction' ? `ब्लॉक ${fmt(run.distance)} मीटर चला। अंतिम गति ${fmt(run.finalSpeed)} मीटर प्रति सेकंड रही।`
+          : state.topic === 'dilution' ? `अंतिम आयतन ${fmt(run.totalVolume)} मिलीलीटर और सांद्रता ${fmt(run.concentration)} मोलर है।`
+            : state.topic === 'buoyancy' ? `ब्लॉक ${run.sinks ? 'डूबा' : 'तैरा'}। वस्तु का घनत्व ${fmt(run.objectDensity)} ग्राम प्रति घन सेंटीमीटर है।`
           : outcome(run);
       respond(`Run ${label}: ${result}${state.runs.length === 2 ? ' ' + comparisonText() : ''}`,
         `रन ${label}: ${resultHindi}${state.runs.length === 2 ? ' ' + comparisonText(true) : ''}`);
@@ -566,6 +693,8 @@
   $('topic-friction').addEventListener('click', () => chooseTopic('friction'));
   $('topic-projectile').addEventListener('click', () => chooseTopic('projectile'));
   $('topic-spring').addEventListener('click', () => chooseTopic('spring'));
+  $('topic-dilution').addEventListener('click', () => chooseTopic('dilution'));
+  $('topic-buoyancy').addEventListener('click', () => chooseTopic('buoyancy'));
   $('command-form').addEventListener('submit', event => {
     event.preventDefault();
     const input = $('command');

@@ -1,5 +1,11 @@
 # Completed work and evidence
 
+**2026-11-30 (six-topic revision)**
+
+- Implemented idealised dilution and density/buoyancy calculation modules, strict English/Hindi/Hinglish commands, two animated scenes, topic controls, corrections, clarification and saved A/B comparisons. Kept the four earlier topics and keyless launch path. The chemistry beaker uses calculated concentration at each pour step; the buoyancy block moves to a calculated equilibrium illustration rather than claiming physical timing.
+- Passed **101/101** deterministic checks in a JavaScript VM and **28/28** interaction checks in a simulated DOM. Checked example output for 1.00→0.20 M and 60%-submerged→sink. These checks do not prove new-topic browser layout, live microphone or Docker startup.
+- Prepared `docs/BRAG_PROMPT.md` for a 22-second promo of the real Force + friction flow. No render or footage is claimed.
+
 **2026-11-29**
 
 - Wrote the app screen, parser, physics calculation, state flow, speech controls, text fallback, Docker Compose configuration and tests.

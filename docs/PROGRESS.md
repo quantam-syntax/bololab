@@ -41,9 +41,16 @@
 - Merged Hrishi's documentation, Docker/browser verification, and language-selector width fix with the local UI revision. The narrow-screen fixed microphone dock was moved back into the voice card because it could cover the experiment and results while scrolling. React CDN fallback and legacy topic controls now receive separate grid rows so they cannot occupy the same space. Visual browser verification of this combined layout remains outstanding in this workspace.
 - A user-provided PNG then showed the voice console covering the React panel and results on desktop during scroll. Removed the desktop `position: sticky` rule that kept the console over later grid rows. The revised stylesheet is served locally; a fresh browser screenshot after reload remains to be checked.
 
+## 2026-11-30 six-topic implementation
+
+- At Ganesh's request, Codex took over Hrishi's two planned topics and implemented chemistry dilution and density/buoyancy. Pure calculation, validated command parsing, calculated scene animation, six-topic controls, A/B comparison, correction and ambiguity are integrated. Known values: dilution 1.00→0.20 M when 400 mL water is added to 100 mL of 1 M stock; buoyancy 60 g/100 cm³ floats 60% submerged in 1 g/cm³ liquid, while 120 g sinks.
+- The expanded deterministic suite passed **101/101** in a JavaScript VM. The integration suite passed **28/28** with a simulated DOM. These do not verify live browser layout or microphone recognition. The last independent Docker/browser check was for the four-topic version.
+- `docs/BRAG_PROMPT.md` now contains a paste-ready 22-second promo prompt centered on the previously demonstrated Force + friction voice flow. No source footage has been supplied and no Brag video was rendered. New topics are excluded from that promo until browser/device review.
+- The updated Windows launcher served the six-topic homepage and all new assets at `http://localhost:8081/` (HTTP 200); `/.env` remained 404. An older process still occupies 8080 with its previous test-file allowlist. The Git commit is local; `git push origin main` failed because this shell could not reach GitHub port 443. Public remote availability and push must be checked from Ganesh's normal PowerShell.
+
 ## Decisions
 
-- On 2026-11-30, Ganesh asked Hrishi to begin additional topics while Ganesh prepares a Brag promotional clip. `docs/HRISHI_TASKS.md` now assigns chemistry dilution and density/buoyancy with a separate-branch handoff and acceptance checks. No new topic is implemented yet.
+- Ganesh later asked Codex to implement chemistry dilution and density/buoyancy directly. `docs/HRISHI_TASKS.md` now asks Hrishi to review those topics and run an independent fresh-clone/browser check.
 - `docs/BRAG_VIDEO_PLAN.md` now contains a 22-second truthful promo brief. Ganesh's original physical-project footage and a clean real voice screen recording have not been supplied; Brag, Node.js 22+, FFmpeg and Hyperframes have not been run in this workspace. No video output or upload is claimed.
 
 - Browser Web Speech API for optional microphone input and spoken responses; deterministic parser and physics for the actual experiment.
