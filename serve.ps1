@@ -25,10 +25,30 @@ try {
     $listener.Start()
     Write-Host "BoloLab is running at http://localhost:$Port/ (press Ctrl+C to stop)"
     if ($OpenBrowser) {
+        $appUrl = "http://localhost:$Port/"
+        $browserOpened = $false
         try {
-            Start-Process "http://localhost:$Port/" | Out-Null
-        } catch {
-            Write-Warning "Could not open the browser automatically. Open http://localhost:$Port/ manually."
+            Start-Process $appUrl | Out-Null
+            $browserOpened = $true
+        } catch { }
+        if (-not $browserOpened) {
+            $browserPaths = @(
+                'C:\Program Files\Google\Chrome\Application\chrome.exe',
+                'C:\Program Files (x86)\Google\Chrome\Application\chrome.exe',
+                'C:\Program Files\Microsoft\Edge\Application\msedge.exe',
+                'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+            )
+            foreach ($browserPath in $browserPaths) {
+                if (-not (Test-Path -LiteralPath $browserPath -PathType Leaf)) { continue }
+                try {
+                    Start-Process -FilePath $browserPath -ArgumentList $appUrl | Out-Null
+                    $browserOpened = $true
+                    break
+                } catch { }
+            }
+        }
+        if (-not $browserOpened) {
+            Write-Warning "Could not open the browser automatically. Open $appUrl manually."
         }
     }
     while ($true) {

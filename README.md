@@ -10,7 +10,7 @@ BoloLab is a voice-first, animated science prototype for the Scaler × Wispr Flo
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-The built-in launcher picks a free localhost port (starting at 8080), opens the app in your default browser, and prints its URL. Keep that PowerShell window open while using BoloLab; `Ctrl+C` stops it. This runs the real app, not a mock voice recognizer. Chrome microphone permission and network access may still be needed for speech recognition. If the browser does not open automatically, visit the URL printed by the launcher.
+The built-in launcher picks a free localhost port (starting at 8080), tries to open the app in your browser, and prints its URL. Keep that PowerShell window open while using BoloLab; `Ctrl+C` stops it. This runs the real app, not a mock voice recognizer. Chrome microphone permission and network access may still be needed for speech recognition. If the browser does not open automatically, visit the URL printed by the launcher.
 
 For a clean checkout on the same computer, use a new empty folder outside your current copy:
 
