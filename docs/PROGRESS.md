@@ -23,6 +23,14 @@
 - User then reported the spoken flow saved Run A and Run B and compared them successfully on their device, including a repeat check. They reported recording a distance of 16-something metres; the exact digits and run label were not supplied. Device/browser details remain unrecorded; this was not independently observed in this workspace.
 - On 2026-11-30, the user checked the hackathon dashboard and reported the Round 2 date as 30 November. The exact closing time remains unverified; the public page still lists 29 November. Submission assets are now the immediate priority.
 
+## 2026-11-30 (Hrishi review & Docker verification)
+
+- Verified physics known values and Run A/B immutability (**44/44** checks), parser and intent-model safety (**85/85** checks), built-in deterministic tests in Node (**54/54**), and voice-data preparation tests (**4/4** in `tools/test_prepare_real_data.py`).
+- Verified `docker compose up` on Pop!_OS: built `bololab-bololab:latest` cleanly in 12.6s with no keys and served `http://localhost:8080` via `nginx:1.27-alpine`.
+- Opened `/tests.html` (**54/54 passed**) and `/integration.html` (**19/19 passed**) in a real browser against the live container.
+- Verified `/` in the live container: React panel loaded, Hanging block + string Run A (`12 N` pull / `15 N` strength) ended at `3.10 m`, and no-microphone fallback disabled **Speak** while text fallback (`"Run the experiment"`) and TTS succeeded.
+- Fixed a horizontal overflow on `#language` `<select>` inside `.voice-card` (`style-v2.css`) and confirmed the dropdown renders cleanly after rebuild.
+
 ## Decisions
 
 - Browser Web Speech API for optional microphone input and spoken responses; deterministic parser and physics for the actual experiment.
