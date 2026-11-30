@@ -4,6 +4,8 @@
 
 **Deck status, 2026-11-30:** The updated five-page PDF at `output/pdf/BoloLab-pitch-deck.pdf` was regenerated, rendered page by page, visually reviewed, and checked for text covering all four required sections. Ganesh still needs to approve and upload it. The six-lab Docker path and public GitHub link remain unverified in this shell.
 
+**Local clean-checkout status:** An isolated clone of the committed local repository served the keyless main screen and passed 101/101 deterministic checks. This does not establish that the latest commits are on GitHub or that `docker compose up --build` succeeds. The current shell cannot reach GitHub and has no Docker executable. Verify both from Ganesh's normal environment before checking the public-repository box below.
+
 ## Required
 
 - [ ] Public GitHub repository; check link while signed out. Include original hackathon code (dashboard says about 300+ lines), `docker-compose.yml`, README and no secrets. Run `docker compose up` from a fresh clone and verify the main screen with no keys.

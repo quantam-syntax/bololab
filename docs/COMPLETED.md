@@ -3,6 +3,7 @@
 **2026-11-30 (pitch deck revision)**
 
 - Regenerated the five-page PDF from `tools/build-deck.js` to reflect six idealised labs, the actual keyless dependencies and their fallbacks, the proposed 60-student pilot, and current test evidence. Rendered every page to PNG and inspected for clipping, overlap and readability; no visible defect found. Verified the required text appears in the PDF and the 24.80 crore UDISE+ context matches the Ministry of Education source. Ganesh's approval/upload and dashboard receipt are still pending.
+- Added and tested `start.ps1`: with 8080 and 8081 occupied, it selected 8082 and served keyless app assets while returning 404 for `.env`. Cloned the committed repository locally into a separate folder, ran its launcher at 8095, checked homepage/assets/test pages (200), `.env` and private path (404), and passed 101/101 deterministic checks on the cloned files. This does not verify a remote GitHub clone or Docker.
 
 **2026-11-30 (six-topic revision)**
 
