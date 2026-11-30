@@ -1,6 +1,6 @@
 # Brag prompt for BoloLab
 
-**Prepared 2026-11-30. Status: prompt only.** No footage has been supplied in `video-assets/raw/`, no Brag render has run, and no video has been approved, uploaded or submitted. Use this after recording the real app and, optionally, Ganesh's own physical setup. The short Brag promo is separate from the required YouTube demo of the working product (three minutes or less).
+**Prepared 2026-11-30.** This is the original paste-ready Brag brief. Ganesh then supplied a 1:50 Chrome recording in the workspace root. A **42.3-second local MP4** was rendered from that actual recording at `../video-assets/output/bololab-brag.mp4`, with cut notes at `../video-assets/output/EDIT_NOTES.md`. The Brag CLI was unavailable, so Windows MediaComposition produced the file. It has not been approved, uploaded or submitted. This brief remains available if the team later wants a Brag CLI remake. The short promo is separate from the required YouTube working-product demo (three minutes or less).
 
 ## Assets to select before running
 

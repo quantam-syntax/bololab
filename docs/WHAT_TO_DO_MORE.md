@@ -3,7 +3,7 @@
 ## Immediate deadline handoff, 2026-11-30
 
 - Codex implemented the dilution and buoyancy topics. Hrishi's immediate role is an independent fresh-clone, browser and device review using `docs/HRISHI_TASKS.md`; he should not rebuild the same topics.
-- Ganesh can paste the ready prompt in `docs/BRAG_PROMPT.md` after placing a clean real Force + friction screen recording in `video-assets/raw/`. Original physical-setup footage is optional. No final Brag render has run. The required YouTube video must separately demonstrate the working app in no more than three minutes.
+- Ganesh supplied the real Force + friction screen recording. Review the 42.3-second local cut at `../video-assets/output/bololab-brag.mp4` **with sound**; edit notes are beside it. A physical-setup opening is still optional and absent. The cut was made without the Brag CLI and is not uploaded. The required YouTube video must demonstrate the working app in no more than three minutes; the original 1:50 recording may serve after review.
 - Confirm the new six-topic version in Chrome: `/tests.html` and `/integration.html`, mobile layout, dilution fill, buoyancy equilibrium, text correction and ambiguous command, then live microphone and TTS. The current 101/101 and 28/28 results are simulated, not a substitute for this check.
 
 ## Earlier parallel work

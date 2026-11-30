@@ -4,7 +4,7 @@
 
 - **Physics/testing agent:** implemented pure dilution and buoyancy calculations, frozen snapshots, intermediate visual-state functions and comparison helpers in `src/extra-physics.js`. Its 16 isolated checks passed; the main agent integrated the modules and expanded the full suite to 101/101 deterministic checks. It warned that buoyancy progress depicts equilibrium, not physical time. Adopted and disclosed that limit.
 - **Voice/accessibility agent:** implemented strict extra-topic English/Hindi/Hinglish commands in `src/extra-commands.js` with correction, negation and clarification checks. The main agent fixed a liquid-density phrase that could also be read as object mass or volume, then added regression checks. Live microphone and screen-reader behavior remain unverified.
-- **Brag/submission agent:** prepared `docs/BRAG_PROMPT.md`, a 22-second script using actual friction footage and optional user-owned physical footage. The main agent kept the new labs out of the promo pending browser review. No render or upload occurred.
+- **Brag/submission agent:** prepared `docs/BRAG_PROMPT.md`, a 22-second script for actual friction footage and optional user-owned physical footage. The main agent kept the new labs out of the promo pending browser review. After Ganesh supplied a recording, the main agent used its actual moments to render a 42.3-second local cut with Windows MediaComposition; Brag CLI was unavailable. No upload occurred.
 
 **Decision:** Ganesh asked Codex to take over the two lab implementations; Hrishi now reviews them rather than duplicating their code. The deadline path prioritises the already reported friction voice comparison and truthful working-product demo.
 

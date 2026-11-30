@@ -4,7 +4,8 @@
 
 - Implemented idealised dilution and density/buoyancy calculation modules, strict English/Hindi/Hinglish commands, two animated scenes, topic controls, corrections, clarification and saved A/B comparisons. Kept the four earlier topics and keyless launch path. The chemistry beaker uses calculated concentration at each pour step; the buoyancy block moves to a calculated equilibrium illustration rather than claiming physical timing.
 - Passed **101/101** deterministic checks in a JavaScript VM and **28/28** interaction checks in a simulated DOM. Checked example output for 1.00→0.20 M and 60%-submerged→sink. These checks do not prove new-topic browser layout, live microphone or Docker startup.
-- Prepared `docs/BRAG_PROMPT.md` for a 22-second promo of the real Force + friction flow. No render or footage is claimed.
+- Prepared `docs/BRAG_PROMPT.md` as the original 22-second promo brief before the recording arrived.
+- After Ganesh supplied a real Chrome recording, rendered a 42.3-second local promo at `../video-assets/output/bololab-brag.mp4` using Windows MediaComposition. Inspected sampled frames and verified both audio and video tracks. The Brag CLI was unavailable; the cut has not been listened to end to end, approved, uploaded or submitted. See `../video-assets/output/EDIT_NOTES.md`.
 
 **2026-11-29**
 

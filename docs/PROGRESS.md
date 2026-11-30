@@ -47,6 +47,7 @@
 - The expanded deterministic suite passed **101/101** in a JavaScript VM. The integration suite passed **28/28** with a simulated DOM. These do not verify live browser layout or microphone recognition. The last independent Docker/browser check was for the four-topic version.
 - `docs/BRAG_PROMPT.md` now contains a paste-ready 22-second promo prompt centered on the previously demonstrated Force + friction voice flow. No source footage has been supplied and no Brag video was rendered. New topics are excluded from that promo until browser/device review.
 - The updated Windows launcher served the six-topic homepage and all new assets at `http://localhost:8081/` (HTTP 200); `/.env` remained 404. An older process still occupies 8080 with its previous test-file allowlist. The Git commit is local; `git push origin main` failed because this shell could not reach GitHub port 443. Public remote availability and push must be checked from Ganesh's normal PowerShell.
+- Ganesh supplied a 1:50 real Chrome screen recording. Extracted a storyboard and cut source moments covering microphone recognition, force readback, calculated block motion, Run A, friction change, Run B and comparison. Rendered `../video-assets/output/bololab-brag.mp4` as a 42.3-second MP4 with locally drawn title cards. Verified sampled output frames, the 42-second file metadata and both video/audio tracks. The audio has not been listened to end to end in this workspace; Ganesh should review it before sharing. No Brag CLI execution, upload or submission is claimed.
 
 ## Decisions
 

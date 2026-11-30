@@ -1,8 +1,8 @@
 # BoloLab Brag video brief
 
-**Status (2026-11-30):** production brief prepared; no Brag video has been rendered or approved. This is a short promotional opening, separate from the required YouTube demo that must show the real app working in no more than three minutes.
+**Status (2026-11-30):** Ganesh supplied a real Chrome recording. A 42.3-second local promo cut is at `../video-assets/output/bololab-brag.mp4`; `../video-assets/output/EDIT_NOTES.md` records the source moments. It was rendered with Windows MediaComposition because the Brag CLI was unavailable. Visual sample frames and video/audio tracks were checked; a full sound review and Ganesh's approval remain. No upload or submission is claimed. This short promo is separate from the required YouTube demo that must show the real app working in no more than three minutes.
 
-The **paste-ready command and shot script** are in [BRAG_PROMPT.md](BRAG_PROMPT.md). The new dilution and buoyancy labs are implemented but awaiting independent browser/device review, so the Brag story remains the already user-reported Force + friction voice journey.
+The **paste-ready command and earlier 22-second shot script** are in [BRAG_PROMPT.md](BRAG_PROMPT.md). The actual cut is 42.3 seconds because it preserves more of the real voice commands, motion and comparison. The new dilution and buoyancy labs are implemented but awaiting independent browser/device review, so the video stays with the demonstrated Force + friction voice journey.
 
 ## One-sentence story
 
@@ -40,6 +40,6 @@ Tell the editor what each file depicts and which people appear. A photo of unrel
 
 ## Render and review gates
 
-The official `/brag` skill reads project code and writes `brag-output/brag.mp4` plus a plan and share copy. Its full workflow requires Node.js 22+, FFmpeg on `PATH`, and Hyperframes CLI. Those tools were unavailable in the inspected Codex shell, so no render is claimed. [Official Brag README](https://github.com/latent-spaces/brag#readme).
+The official `/brag` skill reads project code and writes `brag-output/brag.mp4` plus a plan and share copy. Its full workflow requires Node.js 22+, FFmpeg on `PATH`, and Hyperframes CLI. Those tools were unavailable in the inspected Codex shell; the local cut uses Windows MediaComposition instead. [Official Brag README](https://github.com/latent-spaces/brag#readme).
 
 Before rendering: confirm the app is visually clean after the overlap fix, capture the real voice flow, and identify the approved physical asset. After rendering: watch the full MP4, check every frame for legible text, verify the transcript and numbers against the recording, inspect audio level and ending, and ensure it stays under 25 seconds. Do not use the Brag clip alone as the hackathon working-product demo.
