@@ -78,8 +78,7 @@ body {
 .visual-steps { gap: 8px; }
 .visual-steps li { min-width: 0; }
 .voice-card {
-  position: sticky;
-  top: 18px;
+  position: static;
   padding: 27px;
   box-shadow: var(--shadow);
   background: radial-gradient(circle at 100% 0%, #1a5863, transparent 42%), linear-gradient(160deg, #081f2b, #113b49);

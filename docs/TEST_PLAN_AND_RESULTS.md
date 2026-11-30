@@ -49,6 +49,7 @@ React panel source parsed and rendered with a mock React runtime: three string s
 The physics agent's code review caught and prompted fixes for multiple-number commands (which previously could select the first number), non-finite model constants, and the force-margin wording at rest. Additional assertions cover the first two cases.
 
 On 2026-11-30, the UI revision's new stylesheet was served through the Windows launcher with HTTP 200, while `/.env` remained HTTP 404. Source inspection confirmed the string scene retains at least 330 px of height on small screens, allowing the existing calculated block-position animation to fit. After Hrishi's branch was fetched, the fixed mobile microphone dock was removed and the React fallback/topic controls were assigned separate rows. The browser host was unavailable, so layout, animation smoothness, focus order and microphone feedback after this combined revision still need visual QA.
+The user supplied `image.png` showing the desktop voice console overlapping the React controls and results during scroll. Source inspection traced this to `.voice-card { position: sticky }` in `style-v3.css`; the rule was removed and the local stylesheet returned HTTP 200. The screenshot is evidence of the defect before this last fix, not proof that the new layout has been visually verified.
 
 ## Manual interaction procedure
 

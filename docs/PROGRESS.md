@@ -39,6 +39,7 @@
 ## 2026-11-30 layout integration
 
 - Merged Hrishi's documentation, Docker/browser verification, and language-selector width fix with the local UI revision. The narrow-screen fixed microphone dock was moved back into the voice card because it could cover the experiment and results while scrolling. React CDN fallback and legacy topic controls now receive separate grid rows so they cannot occupy the same space. Visual browser verification of this combined layout remains outstanding in this workspace.
+- A user-provided PNG then showed the voice console covering the React panel and results on desktop during scroll. Removed the desktop `position: sticky` rule that kept the console over later grid rows. The revised stylesheet is served locally; a fresh browser screenshot after reload remains to be checked.
 
 ## Decisions
 
