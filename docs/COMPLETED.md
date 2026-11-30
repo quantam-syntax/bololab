@@ -1,5 +1,9 @@
 # Completed work and evidence
 
+**2026-11-30 (pitch deck revision)**
+
+- Regenerated the five-page PDF from `tools/build-deck.js` to reflect six idealised labs, the actual keyless dependencies and their fallbacks, the proposed 60-student pilot, and current test evidence. Rendered every page to PNG and inspected for clipping, overlap and readability; no visible defect found. Verified the required text appears in the PDF and the 24.80 crore UDISE+ context matches the Ministry of Education source. Ganesh's approval/upload and dashboard receipt are still pending.
+
 **2026-11-30 (six-topic revision)**
 
 - Implemented idealised dilution and density/buoyancy calculation modules, strict English/Hindi/Hinglish commands, two animated scenes, topic controls, corrections, clarification and saved A/B comparisons. Kept the four earlier topics and keyless launch path. The chemistry beaker uses calculated concentration at each pour step; the buoyancy block moves to a calculated equilibrium illustration rather than claiming physical timing.

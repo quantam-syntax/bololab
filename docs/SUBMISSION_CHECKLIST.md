@@ -2,6 +2,8 @@
 
 **Source:** Dashboard instructions pasted by the user on 2026-11-29. On 2026-11-30, the user checked the dashboard and reported the Round 2 date as **30 November**. The [public hackathon page](https://hackos.scaler.com/wispr/) lists 29 November; the team's dashboard report is the newer direct check. The exact time of day remains unverified. Do not mark submission complete without a dashboard receipt.
 
+**Deck status, 2026-11-30:** The updated five-page PDF at `output/pdf/BoloLab-pitch-deck.pdf` was regenerated, rendered page by page, visually reviewed, and checked for text covering all four required sections. Ganesh still needs to approve and upload it. The six-lab Docker path and public GitHub link remain unverified in this shell.
+
 ## Required
 
 - [ ] Public GitHub repository; check link while signed out. Include original hackathon code (dashboard says about 300+ lines), `docker-compose.yml`, README and no secrets. Run `docker compose up` from a fresh clone and verify the main screen with no keys.

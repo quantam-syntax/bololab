@@ -56,14 +56,14 @@ function base(number, heading, subtitle) {
   stream += text('BOLOLAB  /  INCLUSIVE EDUCATION', 52, 498, 13, '#baf0df', 'F2');
   stream += text(heading, 52, 422, 32, '#102a36', 'F2');
   stream += text(subtitle, 52, 388, 17, '#48615b');
-  stream += text(`ROUND 2  |  30 NOV 2026  |  ${number}/5`, 52, 28, 12, '#48615b');
+  stream += text(`ROUND 2 PITCH  |  PREPARED 30 NOV 2026  |  ${number}/5`, 52, 28, 12, '#48615b');
   return stream;
 }
 
-let s = base(1, 'BoloLab', 'Speak a variable. Watch the physics. Compare two real results.');
+let s = base(1, 'BoloLab', 'Speak a change. See calculated science. Compare saved runs.');
 s += rect(52, 125, 856, 214, '#d8f1e8');
-s += text('Speak physics into calculated motion', 78, 281, 27, '#11695c', 'F2');
-s += paragraph('Four idealised labs: string, friction, projectile and spring. A focused Hinglish force-and-friction flow animates changes and compares two saved runs. Built by Ganesh and Hrishi for India Runs on Voice.', 78, 238, 67, 20, 29).stream;
+s += text('Six visual labs. One complete voice journey.', 78, 281, 27, '#11695c', 'F2');
+s += paragraph('String, force/friction, projectile, spring, dilution and buoyancy. Students change a variable, watch an idealised calculated preview, then save and compare runs. The showcased Hindi/Hinglish voice flow is force and friction. Built by Ganesh and Hrishi.', 78, 238, 67, 20, 29).stream;
 s += text('Calculated Run A / Run B comparison, with a text fallback.', 52, 103, 19, '#263c42');
 pages.push(s);
 
@@ -71,7 +71,7 @@ s = base(2, 'Problem and solution', 'A focused cause-and-effect workflow for sci
 s += text('USER HYPOTHESIS', 52, 338, 15, '#1b6d52', 'F2');
 let p = paragraph('Hindi- and English-speaking learners may benefit from stating a variable change aloud and hearing what it changed. This has not yet been tested with learners.', 52, 308, 83); s += p.stream;
 s += text('WORKING PROTOTYPE', 52, p.y - 18, 15, '#1b6d52', 'F2');
-p = paragraph('Choose a lab. Say a variable. Watch an immediate calculated preview, then save Run A/B and hear the comparison. A focused challenge: keep force fixed, increase friction, and see the distance change. Ambiguous commands ask for a number.', 52, p.y - 47, 83); s += p.stream;
+p = paragraph('Choose a lab. Speak or type a variable change. Watch an unsaved calculated preview, then save Run A/B and hear the numerical comparison. The demo keeps force fixed while friction changes. Ambiguous requests ask for a number.', 52, p.y - 47, 83); s += p.stream;
 pages.push(s);
 
 s = base(3, 'Users and possible reach', 'A measured pilot first; national enrolment is broad context');
@@ -86,10 +86,10 @@ pages.push(s);
 s = base(4, 'Dependencies and failure plan', 'No secrets required to open the main screen');
 let y = 339;
 for (const [label, body] of [
-  ['APP', 'React control panel from pinned CDN; static JavaScript physics and animation; Nginx through Docker Compose.'],
-  ['VOICE', 'Browser SpeechRecognition and speechSynthesis. Recognition may need network or server processing.'],
-  ['FALLBACK', 'If React CDN fails, original controls remain. If speech fails, text runs all four labs. No offline speech claim.'],
-  ['MODEL', 'Parser plus small local fallback. A MuRIL experiment failed its gate and is not shipped. No paid key or Wispr API.']
+  ['APP', 'Static JavaScript simulation; optional React controls from a pinned CDN; Nginx via Docker Compose. Pilot measures hosting and bandwidth costs.'],
+  ['VOICE', 'Browser SpeechRecognition and speechSynthesis. Recognition may depend on network and browser services.'],
+  ['FALLBACK', 'If the CDN fails, original controls remain. If recognition fails or costs change, text runs all six labs.'],
+  ['MODEL', 'Deterministic parser plus a small local physics-command fallback. MuRIL failed its gate; no paid API or Wispr API.']
 ]) {
   s += text(label, 52, y, 14, '#1b6d52', 'F2');
   const item = paragraph(body, 170, y, 72, 16, 23); s += item.stream;
@@ -100,10 +100,10 @@ pages.push(s);
 s = base(5, 'Launch plan and evidence', 'Test the voice journey before claiming impact');
 y = 340;
 for (const [label, body] of [
-  ['01  VERIFY', 'Fresh-clone Docker startup; real browser animation and microphone tests; keyboard and screen reader checks.'],
-  ['02  PILOT', 'Invite two teachers and roughly 60 students; record phrasing, recognition errors and feedback.'],
-  ['03  IMPROVE', 'Revise vocabulary and accessibility; share an HTTPS prototype only after the pilot is usable.'],
-  ['TODAY', '54 deterministic and 19 simulated-DOM checks passed. One user reported a spoken Hinglish A/B comparison. Docker and independent device tests remain open.']
+  ['01  VERIFY', 'Fresh-clone six-lab Docker and browser checks; test microphone, keyboard, mobile and screen reader.'],
+  ['02  PILOT', 'Invite two teachers and about 60 students; measure transcripts, errors and feedback with consent.'],
+  ['03  GROW', 'Revise vocabulary and accessibility; share HTTPS with educators, then expand only after measured use.'],
+  ['TODAY', '101 deterministic and 28 simulated-DOM checks pass. One user reported a Hinglish A/B voice run. Earlier four-lab Docker/browser checks passed; six-lab device review is pending.']
 ]) {
   s += text(label, 52, y, 14, '#1b6d52', 'F2');
   const item = paragraph(body, 170, y, 72, 16, 23); s += item.stream;

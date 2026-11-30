@@ -21,7 +21,7 @@
 2. Run both `/tests.html` and `/integration.html` in a browser, then manually exercise the React sliders and presets, all six animated A/B journeys, correction, ambiguity, topic switching, replay and reset. Confirm predicted and final values agree with the animation. Check that the React panel appears when online and legacy controls remain if both CDNs fail. Record evidence in `TEST_PLAN_AND_RESULTS.md`.
 3. Test a real microphone in desktop Chrome/Edge and, if possible, Android Chrome on localhost or HTTPS. Test `en-IN` and `hi-IN` separately. Document actual transcript, errors, animation and TTS voice behavior.
 4. Review the mobile layout, keyboard navigation and screen reader announcements.
-5. Open and visually review the generated PDF pitch deck. Check text extraction in a PDF viewer and revise any layout issue before submission.
+5. Review the updated five-page PDF pitch deck at `output/pdf/BoloLab-pitch-deck.pdf` for team approval, then upload it through the dashboard. Page rendering and text checks passed in this workspace; upload has not occurred.
 6. Record and upload a truthful ≤3-minute YouTube demo, public or unlisted.
 7. Create a public GitHub repository, check it starts with no keys, and verify the link while signed out. A live link is optional.
 8. Team lead submits the GitHub, YouTube and PDF links in the hackathon dashboard and records confirmation. Verify any additional dashboard rules.
