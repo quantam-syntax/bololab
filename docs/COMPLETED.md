@@ -6,6 +6,7 @@
 - Passed **101/101** deterministic checks in a JavaScript VM and **28/28** interaction checks in a simulated DOM. Checked example output for 1.00→0.20 M and 60%-submerged→sink. These checks do not prove new-topic browser layout, live microphone or Docker startup.
 - Prepared `docs/BRAG_PROMPT.md` as the original 22-second promo brief before the recording arrived.
 - After Ganesh supplied a real Chrome recording, rendered a 42.3-second local promo at `../video-assets/output/bololab-brag.mp4` using Windows MediaComposition. Inspected sampled frames and verified both audio and video tracks. The Brag CLI was unavailable; the cut has not been listened to end to end, approved, uploaded or submitted. See `../video-assets/output/EDIT_NOTES.md`.
+- Rendered a separate 74-second six-mode explainer at `../video-assets/output/bololab-six-modes-explainer.mp4`. It has six animated conceptual scenes, a labelled real-recording section, on-screen explanations, and original instrumental audio before the source clip. Sampled frames, duration and track presence were checked; full audio review and upload remain outstanding.
 
 **2026-11-29**
 

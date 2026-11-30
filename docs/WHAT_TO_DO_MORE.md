@@ -4,6 +4,7 @@
 
 - Codex implemented the dilution and buoyancy topics. Hrishi's immediate role is an independent fresh-clone, browser and device review using `docs/HRISHI_TASKS.md`; he should not rebuild the same topics.
 - Ganesh supplied the real Force + friction screen recording. Review the 42.3-second local cut at `../video-assets/output/bololab-brag.mp4` **with sound**; edit notes are beside it. A physical-setup opening is still optional and absent. The cut was made without the Brag CLI and is not uploaded. The required YouTube video must demonstrate the working app in no more than three minutes; the original 1:50 recording may serve after review.
+- Also review the 74-second animated six-mode explainer at `../video-assets/output/bololab-six-modes-explainer.mp4`. It labels the six opening scenes as illustrations and uses the real Chrome voice run at the end. It is under three minutes, but its audio and suitability as the required working-product demo still need Ganesh's review. Notes are at `../video-assets/output/EXPLAINER_NOTES.md`.
 - Confirm the new six-topic version in Chrome: `/tests.html` and `/integration.html`, mobile layout, dilution fill, buoyancy equilibrium, text correction and ambiguous command, then live microphone and TTS. The current 101/101 and 28/28 results are simulated, not a substitute for this check.
 
 ## Earlier parallel work
