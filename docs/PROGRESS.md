@@ -23,6 +23,12 @@
 - User then reported the spoken flow saved Run A and Run B and compared them successfully on their device, including a repeat check. They reported recording a distance of 16-something metres; the exact digits and run label were not supplied. Device/browser details remain unrecorded; this was not independently observed in this workspace.
 - On 2026-11-30, the user checked the hackathon dashboard and reported the Round 2 date as 30 November. The exact closing time remains unverified; the public page still lists 29 November. Submission assets are now the immediate priority.
 
+## 2026-11-30 UI revision
+
+- Reordered the working screen so the live experiment and voice console lead, with the React sliders below them. Added a compact speak/watch/compare guide, clearer section labels, a larger simulation stage, and a visible listening state.
+- The local server returned HTTP 200 for `/` and `/style-v3.css`, and HTTP 404 for `/.env`. The browser access host was unavailable, so this revision has not had visual or microphone QA in this workspace. Ganesh should check desktop and phone before recording.
+- Reviewed current video agent tools: Brag makes a short code-driven launch clip, while demovie focuses on captures from a running app. The required hackathon video still needs a real working voice demonstration.
+
 ## Decisions
 
 - Browser Web Speech API for optional microphone input and spoken responses; deterministic parser and physics for the actual experiment.

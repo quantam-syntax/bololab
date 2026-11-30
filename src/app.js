@@ -620,6 +620,7 @@
       : 'Recognition may use an online service. Choose a language, then allow microphone access if prompted.';
     recognition.onstart = () => {
       state.recognitionActive = true;
+      document.body.classList.add('is-listening');
       state.heardResult = false;
       state.recognitionError = null;
       state.pendingSpeech = null;
@@ -631,6 +632,7 @@
     };
     recognition.onend = () => {
       state.recognitionActive = false;
+      document.body.classList.remove('is-listening');
       $('listening').textContent = state.recognitionError
         ? 'Recognition stopped with an error. See the message above.'
         : state.heardResult

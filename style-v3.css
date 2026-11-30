@@ -1,0 +1,157 @@
+/* The lab and its voice controls lead; decorative elements remain secondary. */
+:root {
+  --night: #071c27;
+  --night-soft: #113646;
+  --aqua: #20c9ad;
+  --aqua-pale: #e0faf2;
+  --coral: #ff9268;
+  --page: #eaf3f2;
+  --shadow: 0 20px 48px #092d3830;
+  background: var(--page);
+}
+body {
+  background:
+    radial-gradient(ellipse 60% 34% at 4% 4%, #d6f4e8 0%, transparent 80%),
+    radial-gradient(ellipse 42% 30% at 98% 34%, #d9ecf3 0%, transparent 80%),
+    var(--page);
+}
+.shell {
+  max-width: 1320px;
+  grid-template-columns: minmax(330px, .8fr) minmax(0, 1.7fr);
+  grid-template-areas:
+    "hero hero"
+    "journey journey"
+    "voice experiment"
+    "controls controls"
+    "results results"
+    "footer footer";
+  gap: 18px;
+}
+.hero { min-height: 0; padding: 30px 42px; grid-template-columns: minmax(0, 1fr) minmax(260px, .7fr); }
+.hero .eyebrow { margin-top: 26px; }
+.hero h1 { margin: 8px 0 14px; font-size: clamp(3.15rem, 5.5vw, 5.2rem); }
+.hero-description { max-width: 540px; margin-bottom: 18px; }
+.hero-visual { min-height: 0; }
+.hero-visual-label { color: #c6ede4; }
+.hero-visual-label .live-dot { background: #ffbd83; box-shadow: 0 0 0 5px #ffbd832a; }
+.hero-visual-label::after { content: "Illustration"; font-size: .72rem; letter-spacing: 0; text-transform: none; opacity: .8; }
+.hero-flow { font-size: .72rem; }
+.journey {
+  grid-area: journey;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.journey a {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 10px;
+  align-items: center;
+  color: #123c43;
+  background: #ffffffd9;
+  border: 1px solid #c9e2dd;
+  border-radius: 16px;
+  padding: 11px 16px;
+  text-decoration: none;
+  box-shadow: 0 5px 16px #0a3c4010;
+}
+.journey a:hover { border-color: #24ad9c; background: #fff; }
+.journey a span { grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #d9fff4; background: #105b5b; font-size: .82rem; font-weight: 900; }
+.journey a strong { font-size: .97rem; line-height: 1.15; }
+.journey a small { color: #567078; font-size: .8rem; line-height: 1.25; }
+.panel-kicker { margin: 0 0 5px; color: #158776; font-size: .75rem; line-height: 1.3; font-weight: 900; letter-spacing: .17em; }
+.experiment-card { position: relative; padding: 27px 29px; background: #fff; box-shadow: var(--shadow); }
+.experiment-card .section-head { margin-bottom: 12px; }
+.experiment-card h2 { margin: 0; font-size: clamp(1.55rem, 2.5vw, 2.1rem); }
+.experiment-card #assumptions { margin: 9px 0 17px; padding: 12px 15px; border-radius: 12px; background: #f2f8f7; font-size: .89rem; line-height: 1.48; }
+.experiment-card .scene { height: 330px; margin-top: 0; background-color: #e9f4f3; }
+.experiment-card .friction-scene { height: 330px; }
+.scene::before { background-size: 32px 32px; }
+.scene::after { top: 13px; right: 13px; }
+.motion-hud { background: #10313d; color: #f5fffc; border-radius: 12px; padding: 10px 13px; margin: 10px 0 16px; }
+.motion-hud strong { color: #fff; font-variant-numeric: tabular-nums; }
+.motion-hud button { border-color: #7ac6b8; color: #dffff3; background: #1d4d55; }
+.motion-hud button:hover:not(:disabled) { background: #2a656b; }
+.force-flow { border-radius: 15px; }
+.visual-status { font-size: 1rem; line-height: 1.45; font-weight: 700; }
+.visual-steps { gap: 8px; }
+.visual-steps li { min-width: 0; }
+.voice-card {
+  position: sticky;
+  top: 18px;
+  padding: 27px;
+  box-shadow: var(--shadow);
+  background: radial-gradient(circle at 100% 0%, #1a5863, transparent 42%), linear-gradient(160deg, #081f2b, #113b49);
+}
+.voice-card .panel-kicker { color: #8ce5d5; }
+.voice-card h2 { font-size: clamp(1.55rem, 2.2vw, 1.95rem); line-height: 1.1; }
+.voice-card .voice-lead { font-size: 1rem; line-height: 1.5; }
+.voice-card #example-commands { max-height: 125px; overflow: auto; margin: 0 0 16px; border: 1px solid #467386; border-radius: 12px; padding: 10px 12px; background: #ffffff0d; font-size: .85rem; }
+.voice-card #language { width: 100%; }
+.voice-card .buttons { grid-template-columns: 1fr 1fr; }
+.voice-card .buttons #mic { grid-column: 1 / -1; min-height: 72px; font-size: 1.22rem; border-radius: 16px; }
+.voice-card .buttons #stop, .voice-card .buttons #mute { min-height: 44px; }
+.voice-card #mic { position: relative; overflow: hidden; }
+.voice-card #mic::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 2px #ffffff35; pointer-events: none; }
+.is-listening .voice-card { border-color: #44e9c5; box-shadow: 0 0 0 4px #2ce0b14d, var(--shadow); }
+.is-listening #mic { animation: listen-pulse 1.3s ease-in-out infinite; }
+.is-listening #listening { color: #b8ffe9; background: #155350; }
+@keyframes listen-pulse { 50% { box-shadow: 0 0 0 9px #ff926830, 0 0 30px #ff926877; } }
+.voice-card #listening { margin: 12px 0; font-size: .95rem; }
+.voice-card .transcript { margin: 14px 0; padding: 13px 14px; border: 1px solid #426f7d; border-radius: 12px; background: #0b2a37; line-height: 1.5; }
+.voice-card .transcript #transcript { display: block; margin-top: 4px; color: white; font-size: 1.06rem; font-weight: 700; }
+.voice-card #command-form { margin-top: 15px; }
+.voice-card #command-form .control-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.voice-card #command-form input { min-width: 0; }
+.voice-card .reply { line-height: 1.5; }
+.voice-card #speech-status { font-size: .85rem; }
+.react-panel { border-radius: 22px; }
+.react-panel-top h2 { font-size: 1.65rem; }
+.react-panel .react-tabs button { border-radius: 12px; }
+.react-panel .react-tabs .selected { box-shadow: 0 5px 13px #1266593d; }
+.react-panel .react-prediction { border: 1px solid #9bdac8; }
+.results-card { padding: 28px 30px; }
+.results-card h2 { margin: 0; font-size: 1.85rem; }
+.results-card .run { min-height: 126px; }
+.results-card .comparison { max-width: 100%; overflow-wrap: anywhere; }
+@media (max-width: 1050px) {
+  .shell { grid-template-columns: minmax(300px, .85fr) minmax(0, 1.35fr); grid-template-areas: "hero hero" "journey journey" "voice experiment" "controls controls" "results results" "footer footer"; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(240px, .7fr); }
+}
+@media (max-width: 790px) {
+  .shell { grid-template-columns: 1fr; grid-template-areas: "hero" "journey" "voice" "experiment" "controls" "results" "footer"; }
+  .voice-card { position: static; }
+  .voice-card .buttons { grid-template-columns: 1.4fr .7fr 1fr; }
+  .voice-card .buttons #mic { grid-column: auto; min-height: 52px; font-size: 1rem; }
+  .hero { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 620px) {
+  .shell { gap: 12px; padding: 11px 11px 104px; }
+  .hero { display: block; padding: 25px 22px; }
+  .hero h1 { font-size: clamp(3rem, 12vw, 4.3rem); }
+  .hero .eyebrow { margin-top: 24px; }
+  .hero-description { font-size: 1rem; }
+  .hero-visual { display: none; }
+  .journey { gap: 6px; }
+  .journey a { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; padding: 10px 8px; border-radius: 11px; }
+  .journey a span { width: 28px; height: 28px; border-radius: 8px; font-size: .7rem; }
+  .journey a strong { font-size: .88rem; }
+  .journey a small { display: none; }
+  .voice-card, .experiment-card, .results-card { padding: 18px; }
+  .voice-card .buttons { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; grid-template-columns: 1.2fr .55fr .8fr; gap: 7px; margin: 0; padding: 9px max(11px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(11px, env(safe-area-inset-left)); background: #0a2734; border-top: 1px solid #3b7781; box-shadow: 0 -12px 30px #061d2c6b; }
+  .voice-card .buttons #mic { grid-column: auto; min-height: 51px; font-size: 1rem; }
+  .voice-card .buttons button { min-width: 0; font-size: .82rem; }
+  .experiment-card .string-scene { height: 330px; }
+  .experiment-card .friction-scene, .experiment-card .spring-scene { height: 260px; }
+  .experiment-card .projectile-scene { height: 300px; }
+  .experiment-card #assumptions { font-size: .84rem; }
+  .motion-hud { align-items: stretch; }
+  .motion-hud button { min-height: 42px; }
+  .react-panel { padding: 17px; }
+  .react-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-listening #mic { animation: none; }
+  button, a { transition: none !important; }
+}

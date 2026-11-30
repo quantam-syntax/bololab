@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TARGET = ROOT / "submission"
 ROOT_FILES = (
     ".gitignore", ".dockerignore", "Dockerfile", "docker-compose.yml", "README.md",
-    "index.html", "style.css", "style-v2.css", "collect.html", "collect.css",
+    "index.html", "style.css", "style-v2.css", "style-v3.css", "collect.html", "collect.css",
     "tests.html", "tests.js", "integration.html", "integration.js", "serve.ps1",
     "requirements-ml.txt", "train-muril.ps1",
 )

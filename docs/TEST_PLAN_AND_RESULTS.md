@@ -48,6 +48,8 @@ React panel source parsed and rendered with a mock React runtime: three string s
 
 The physics agent's code review caught and prompted fixes for multiple-number commands (which previously could select the first number), non-finite model constants, and the force-margin wording at rest. Additional assertions cover the first two cases.
 
+On 2026-11-30, the UI revision's new stylesheet was served through the Windows launcher with HTTP 200, while `/.env` remained HTTP 404. Source inspection confirmed the string scene retains at least 330 px of height on small screens, allowing the existing calculated block-position animation to fit. The browser host was unavailable, so layout, animation smoothness, focus order and microphone feedback after this revision still need visual QA.
+
 ## Manual interaction procedure
 
 1. Start with `docker compose up` or the Windows `serve.ps1` launcher, open localhost:8080, and record page load. Open `/tests.html` and `/integration.html`; record exact pass counts and any failure.
