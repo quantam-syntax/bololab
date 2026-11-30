@@ -1,5 +1,10 @@
 # What to do next
 
+## Parallel work started 2026-11-30
+
+- Hrishi: follow `docs/HRISHI_TASKS.md` on a separate branch, starting with the reviewed dilution spec, then a density/buoyancy spec and lab. Send the branch and test output for review; new topics are not yet in the demo.
+- Ganesh: place original physical-project footage and a clean real Chrome voice-flow recording in the workspace's `video-assets/raw/` folder. Follow `docs/BRAG_VIDEO_PLAN.md` for the short promo. The required under-three-minute YouTube demo still needs its own real working-product recording.
+
 **Model result:** MuRIL training ran on the local RTX 5060, but the calibrated checkpoint scored 0.460 macro F1 and 0.411 valid-command recovery on the 100 held-out team-authored templates. It failed the acceptance gate and remains outside the app. Review `data/intent-muril-report.json`; collect consented Hindi, English and Hinglish speech transcripts for a genuinely independent later evaluation. Increase varied training data before another fine-tuning attempt, and compare against the shipped parser/classifier. Do not present the checkpoint as a reliable command model.
 
 **Real data next step:** A one-person pilot now has 12 reviewed transcripts: nine marked English and three Hinglish. Continue collecting varied phrasing with the intended setting named in each command; when possible, add at least two more consenting speakers, each covering force, friction and unclear/no-change commands. Use the same anonymous code on return visits; the current two codes are linked privately as one person. Keep exports in ignored `data/private/exports/`, run `tools/prepare_real_data.py`, inspect its private manifest, then consider another MuRIL run on the private split. Evaluate the shipped baseline on the *same* speaker test set before any promotion claim. See `VOICE_DATA_COLLECTION.md`.

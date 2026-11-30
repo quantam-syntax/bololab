@@ -10,3 +10,5 @@ artifacts/
 __pycache__/
 data/private/
 submission/
+brag-output/
+brag-output-*/

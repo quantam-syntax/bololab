@@ -1,6 +1,28 @@
 # Hrishi tasks
 
-**Updated 2026-11-30 by Hrishi.** Suggested ownership for team coordination; the future lab handoff below is now accepted.
+**Updated 2026-11-30.** Hrishi owns additional lab topics while Ganesh prepares the product video. The completed Round 2 checks below are Hrishi's reported work; new topics remain pending until implemented and verified.
+
+## Active handoff: add two topics
+
+Work on a separate branch from the latest `main` (for example `hrishi/new-labs`) and send Ganesh the branch or pull request. Keep the current four labs, voice journey, text fallback and keyless Docker startup working. Add one complete topic at a time; do not present a draft topic as a working feature in the demo.
+
+| Order | Topic | Learner question | First deliverable |
+|---|---|---|---|
+| 1 | **Chemistry: dilution** | “If I add water, how much does concentration fall?” | Review and implement `docs/FUTURE_LAB_SPEC.md`. The known result for 1.0 M stock, 100 mL stock volume and 400 mL water is 0.20 M. |
+| 2 | **Physics: density and buoyancy** | “Will this block float or sink, and how much is submerged?” | Write `docs/BUOYANCY_LAB_SPEC.md` with a simple idealised model, ranges and known-value examples before coding. Use a visible waterline and block animation driven by calculated buoyancy. |
+
+For buoyancy, start with a uniform block in a still liquid. A reasonable first model uses object density `mass / volume`, liquid density, and equilibrium submerged fraction `min(1, objectDensity / liquidDensity)`. If object density exceeds liquid density, the block sinks. Document the depth and boundary assumptions so the animation does not claim more precision than the model supports. Get the spec reviewed before implementation. **Do not add an organic chemistry topic until its underlying calculation and learning question are equally clear.**
+
+### Exact code and evidence handoff for each topic
+
+1. **Model:** add pure calculation, validation, saved settings snapshot and A/B comparison functions in `src/physics.js` (or a clearly named topic module). Add known-value and invalid-input checks to `tests.js`.
+2. **Commands:** add English and at least one Hindi/Hinglish command per changed variable in `src/commands.js`; cover correction, missing value, negation and topic switching. Extend `src/intent-model.js` only if a measured test justifies it.
+3. **Visible lab:** add the topic selector and scene in `index.html`, calculated animation and readout in `src/app.js`, and React controls in `src/react-ui.js`. Put styles in the relevant stylesheet without breaking narrow screens, keyboard order or reduced motion.
+4. **Integration:** extend `integration.js` with a full topic flow: change one variable, unsaved preview, Run A, change one variable, Run B, numerical comparison, correction and ambiguous command. Verify the displayed endpoint equals the model result.
+5. **Run path:** update `README.md`, `Dockerfile` and `serve.ps1` if new files are required. Confirm `docker compose up` starts without keys and both `tests.html` and `integration.html` pass in a browser.
+6. **Evidence:** record the browser/device, commands, exact outputs, accessibility checks and any limitations in `docs/TEST_PLAN_AND_RESULTS.md`; update `docs/PROGRESS.md` and `docs/COMPLETED.md` only for work actually verified.
+
+**Acceptance:** Ganesh can select the topic, say or type a setting change, watch matching calculated motion, save A and B, hear and read a comparison derived from saved values, correct a value, and receive a clarification for an ambiguous command. The original four labs still pass their checks. Send the spec and test output with the branch/PR for review before merging.
 
 ## Round 2 verification
 
@@ -12,7 +34,7 @@
 
 ## Future lab handoff (accepted by Hrishi, 2026-11-30)
 
-Hrishi accepts ownership of chemistry experiments and additional physics topics beyond the four implemented Round 2 labs. This is future scope: it is not part of the verified Round 2 prototype, no new lab has been started, and each lab needs its own acceptance evidence before completion is claimed.
+Hrishi accepts ownership of chemistry experiments and additional physics topics beyond the four implemented Round 2 labs. The active handoff above authorises starting the work on a separate branch now. These topics are not part of the verified Round 2 prototype until their implementation and checks are reviewed and merged.
 
 ### Required handoff for each new lab
 
@@ -27,6 +49,6 @@ Hrishi accepts ownership of chemistry experiments and additional physics topics 
 
 ### Next steps
 
-1. **Proposed first lab (Hrishi, 2026-11-30; pending Ganesh's agreement):** chemistry dilution, `c2 = c1 × v1 / (v1 + vw)`. Work starts after the Round 2 submission. Other candidates are in `docs/FUTURE_SCOPE.md` (inclined planes, energy conservation).
+1. **First lab approved by Ganesh for Hrishi's branch (2026-11-30):** chemistry dilution, `c2 = c1 × v1 / (v1 + vw)`. Additional candidates remain in `docs/FUTURE_SCOPE.md`.
 2. One-page draft spec: `docs/FUTURE_LAB_SPEC.md`. Get its assumptions and known-value calculations reviewed before writing any code.
 3. Keep every new lab on the same keyless path: the React panel, text fallback and original controls must stay usable without speech recognition or CDN access.

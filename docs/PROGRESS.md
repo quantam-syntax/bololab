@@ -43,6 +43,9 @@
 
 ## Decisions
 
+- On 2026-11-30, Ganesh asked Hrishi to begin additional topics while Ganesh prepares a Brag promotional clip. `docs/HRISHI_TASKS.md` now assigns chemistry dilution and density/buoyancy with a separate-branch handoff and acceptance checks. No new topic is implemented yet.
+- `docs/BRAG_VIDEO_PLAN.md` now contains a 22-second truthful promo brief. Ganesh's original physical-project footage and a clean real voice screen recording have not been supplied; Brag, Node.js 22+, FFmpeg and Hyperframes have not been run in this workspace. No video output or upload is claimed.
+
 - Browser Web Speech API for optional microphone input and spoken responses; deterministic parser and physics for the actual experiment.
 - One variable at a time; unspecified increases ask for a coefficient.
 - Small supervised intent model for parser fallback; no fine-tuned LLM, custom speech model, RL or Wispr API integration.
