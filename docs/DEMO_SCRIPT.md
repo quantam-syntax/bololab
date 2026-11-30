@@ -1,43 +1,48 @@
-# Ganesh's live BoloLab demo
+# Ganesh's all-six-labs YouTube demo
 
-**Prepared 2026-11-30. Target: 2 minutes 20 seconds; hard maximum: 3 minutes.** This is a script to record yourself, with the actual app on screen. The app has **six** idealised labs. Show the topic buttons briefly, then demonstrate one complete, reliable voice flow in Force + friction. Use the values the screen actually shows. This guide is not evidence that a new recording or upload has happened.
+**Updated 2026-11-30. Target 2:40; hard maximum 3:00.** Record and present this yourself. The app has **six** idealised labs. Give five a short visual preview, then prove the complete voice journey in **Force + friction**. The Brag promo is dropped from the submission plan. This script is prepared; no new recording, YouTube upload or dashboard submission is claimed.
 
-## Before recording: 5-minute setup
+## Prepare the screen
 
-1. Open Chrome at **`http://localhost:8081/`**. If it does not load, open PowerShell in the workspace and run `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\serve.ps1 -Port 8081`; keep that window open. If 8081 is occupied by an older app copy, close that server and restart the current `serve.ps1`.
-2. Maximise Chrome, set zoom so the **voice console and moving block are readable together**, and close personal tabs and notifications. Use a quiet room and headphones if the app's reply could feed back into your microphone.
-3. Select **Force + friction**, select **Hinglish (experimental)**, and press **Restart lab**. Check that force is 5 N, friction is 0.20, mass is 1 kg, and both run cards are empty. The 2-second run and idealised assumptions should be visible.
-4. Make a **five-second test recording** with the same recorder you will use for the final take. Play it back. Confirm the screen text, your microphone, and the app's spoken reply are audible. Record a landscape 16:9 screen if possible.
-5. Rehearse the four speech commands below once. Press **Speak** for each one, wait for the listening state, say the command once, then pause. Wait for recognition and the app's reply to finish before your next line. The browser may transcribe Hinglish imperfectly; show the real transcript.
+1. Open **`http://localhost:8081/`** in Chrome. If it is unavailable, start the current app from the workspace with `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\serve.ps1 -Port 8081` and keep that PowerShell window open.
+2. Maximise Chrome. Set zoom so the controls and animation are readable. Close personal tabs and notifications. Record landscape screen and microphone audio; the app's spoken reply should also be captured.
+3. Make a five-second test recording and play it back with sound. Check the microphone, app audio and readable values. Rehearse the quick topic buttons and four voice commands once before recording the final take.
+4. Start at **Hanging string**. The React panel needs internet to load; if it does not appear, use the original topic buttons and type the listed preset command into the labelled text fallback. The actual simulation does not require the React CDN.
+5. For the short tour, clicking a **Try a change** preset starts an unsaved calculated preview. Let the visible animation move, then switch topics. Do **not** run and compare every topic. If app speech slows the tour, turn **Voice off** for these previews and turn it back **on** before the friction voice demonstration.
 
-## Read-aloud and action script
+## Exact recording sequence
 
-**Narration** is said to the video audience. **Command** is said only after you press the app's Speak button. Do not narrate while it is listening.
+**Narration** goes to the judges. **Command** is spoken only after pressing the app's **Speak** button and seeing “Listening”. Keep your narration quiet while the microphone is active.
 
-| Target time | Your action | What to say |
+| Time | On-screen action | Say this to the judges |
 |---|---|---|
-| 0:00–0:15 | Show your face briefly if convenient, then the app title and six topic buttons. | **Narration:** “Hi, I'm Ganesh. This is BoloLab, a voice-first science lab. It has six idealised topics, from strings and motion to dilution and buoyancy. I'll show one complete experiment.” |
-| 0:15–0:30 | Select **Force + friction**. Point to force, friction, mass, time and the idealised-model note. Keep the moving block in view. | **Narration:** “Here a one-kilogram block is pushed for two seconds. BoloLab calculates its motion, so the animation and comparison use the same numbers.” |
-| 0:30–0:52 | Press **Speak**. Wait for “Listening”. Speak, then let the app show its actual transcript and animated preview. | **Command:** “Force paanch newton karo.” **After its reply:** “It understood five newtons, and the block moves to the calculated distance.” |
-| 0:52–1:12 | Press **Speak**, say the command and let the run finish. Show the Run A card. | **Command:** “Run the experiment.” **After its reply:** “Run A is saved with these exact settings.” |
-| 1:12–1:37 | Press **Speak**. Show the friction value changing while force remains 5 N; allow the unsaved preview to move. | **Command:** “Friction zero point four karo.” **After its reply:** “Only friction changed. Force stayed the same. The new preview travels less far.” |
-| 1:37–2:05 | Press **Speak**. Wait for Run B, then scroll to show both saved cards and the comparison bar. Keep this screen visible for at least five seconds. | **Command:** “Run again and compare.” **After its reply:** “Run A travelled 6.08 metres; Run B travelled 2.16 metres. With more friction, it travelled 3.92 metres less.” Say these numbers **only if they match the displayed cards**. |
-| 2:05–2:20 | Show the comparison, text fallback, and idealised-model label. | **Narration:** “The calculation runs without an API key. The microphone uses browser speech recognition, and there is a text fallback. BoloLab lets a student say a change, see its effect, and compare saved runs.” |
+| **0:00–0:10** | Show the BoloLab title and topic choices. | “Hi, I'm Ganesh. BoloLab is a voice-first science lab. It has six idealised experiments. I'll show each question briefly, then one complete voice-controlled comparison.” |
+| **0:10–0:20** | **Hanging string:** click **String snaps - 18 N**. Show the falling block. Text fallback if needed: `Set pull to 18 newtons`. | “For a hanging load, we can change the pull and see whether the string holds or breaks.” |
+| **0:20–0:29** | **Projectile:** click **30 degree launch**. Show the ball's arc and landing marker. Text: `Set angle to 30 degrees`. | “For a thrown ball, change the launch angle and see its path and range.” |
+| **0:29–0:38** | **Spring + mass:** click **Stiff spring - 16 N/m**. Show oscillation and period. Text: `Set stiffness to 16`. | “For a spring, stiffness changes how quickly the mass oscillates.” |
+| **0:38–0:47** | **Dilution:** click **Add 400 mL water**. Show the beaker fill and concentration readout. Text: `Add 400 milliliters of water`. | “In dilution, adding water increases volume and lowers concentration.” |
+| **0:47–0:58** | **Buoyancy:** click **Floats - 60 g**, then **Sinks - 120 g**. Show the block's two endpoints. Text commands if needed: `Set object mass to 60 grams`, then `Set object mass to 120 grams`. | “In buoyancy, object and liquid density decide whether the block floats or sinks.” |
+| **0:58–1:08** | Select **Force + friction**, press **Reset/Restart lab**, choose **Hinglish**, and turn **Voice on**. Show the 1 kg, 2 s idealised assumptions. | “Now here's the complete voice journey: same push, two friction settings, and a calculated comparison.” |
+| **1:08–1:27** | Press **Speak**. Wait for “Listening”, then speak the command. Show the actual transcript, 5 N readback and moving block. | **Command:** “Force paanch newton karo.” After the reply: “BoloLab shows what it heard and animates the predicted motion.” |
+| **1:27–1:44** | Press **Speak**; let Run A finish and show its saved card. | **Command:** “Run the experiment.” After the reply: “Run A is saved with these settings.” |
+| **1:44–2:06** | Press **Speak**; show friction become 0.40 while force stays 5 N. Let the unsaved preview move. | **Command:** “Friction zero point four karo.” After the reply: “Only friction changed; the force stayed the same.” |
+| **2:06–2:32** | Press **Speak**; let Run B finish. Scroll to both saved cards and the comparison bar. Hold them on screen for five seconds. | **Command:** “Run again and compare.” After the reply: “Run A travelled 6.08 metres, Run B 2.16 metres: 3.92 metres less with more friction.” Say those numbers **only if the cards show them**. |
+| **2:32–2:45** | Leave the comparison and text fallback visible. | “The calculation runs without an API key. Browser speech recognition controls the experiment, with a text fallback when speech isn't available. The animations are idealised teaching models.” |
 
-**Optional 10-second extra, only if the take is under 2:40 and you rehearsed it:** say “Increase friction” with no number. Show that BoloLab asks for a value and does not change the setting. Skip this if it disrupts the clean comparison shot.
+This leaves about 15 seconds for natural pauses while staying under 3:00. If narration or app replies take longer, shorten the five-topic tour; keep the real voice command, animation, saved Run A/B and comparison.
 
-## If something goes wrong during a take
+## If a take goes wrong
 
-- **Chrome mishears a command:** pause, point to the displayed transcript, and retry the same command once. If it fails again, restart the take. Do not replace the visible transcript with a fake caption.
-- **Microphone permission or network error:** show the error and use the labelled text fallback. Say, “Speech recognition is unavailable in this browser session, so I am using the text fallback.” Do not call that a successful voice demo.
-- **Displayed numbers differ:** read the actual Run A, Run B and difference from the screen. The 6.08/2.16/3.92 m example assumes 5 N, friction 0.20 then 0.40, 1 kg and 2 seconds.
-- **You run out of time:** skip the optional clarification and shorten the opening. Keep the live command, animation, both saved runs and calculated comparison.
+- **Speech misheard:** show the real transcript and retry once. Restart the take if needed. Do not edit in a cleaner transcript or fabricated result.
+- **Microphone unavailable:** show the error, use the clearly labelled text fallback, and say that speech recognition was unavailable in this browser session. Do not call that a working voice demo.
+- **Different numbers:** read the actual saved values. The 6.08/2.16/3.92 m example assumes 5 N, friction 0.20 then 0.40, mass 1 kg and time 2 seconds.
+- **React panel missing:** use the original topic buttons and type the preset commands above. Mention that the React controls need CDN access only if it matters in the take.
+- **Time over 3:00:** cut tour narration or one preview. Do not cut away the main comparison proof.
 
 ## After recording
 
-1. Watch the whole file with sound. Verify the real commands, recognised transcript, moving block, Run A/B settings and calculated difference are visible and readable. Remove any personal notification or tab from the frame.
-2. Check the exported duration is **at most 3:00** and that it plays from start to finish. A continuous take is ideal; simple cuts are fine if they do not fake a result.
-3. Upload to YouTube as **public or unlisted**. Open the link while signed out and confirm playback. Do this only when the team is ready to publish. The short animated explainer is optional supporting material; the required video must show the product working.
-4. Save the YouTube link for the Round 2 dashboard alongside the public GitHub link and PDF pitch deck. Do not mark submission complete until the dashboard confirms it.
+1. Watch the exported video from beginning to end **with sound**. Verify all six topics are visible, the previews move, the voice transcript is genuine, the force stays fixed across the A/B comparison, and the three numbers match the screen. Remove any personal tab or notification.
+2. Check the file is **3:00 or shorter**. A continuous take is best; simple edits are acceptable if they do not misrepresent the working app.
+3. Upload this working-product demo to YouTube as **public or unlisted**, then open the link while signed out. Save that link for the Round 2 dashboard with the public GitHub link and PDF deck. The prior Brag and animated promo files are optional local artifacts and are **not** the submission video plan.
 
-**Accuracy:** The first four topics were independently checked in a browser earlier. The new dilution and buoyancy labs have deterministic and simulated interaction checks but still need independent real-browser/microphone review. Wispr Flow Pro is a team dictation aid, not the app's microphone API. No trained MuRIL checkpoint runs in this app.
+**Accuracy limits:** The new dilution and buoyancy labs have deterministic and simulated interaction checks but still need independent real-browser/microphone review. In this demo they get short button-driven visual previews; the complete spoken flow is Force + friction. Wispr Flow Pro is a team dictation aid, not this app's microphone API. The unpromoted MuRIL checkpoint is not used by the app.

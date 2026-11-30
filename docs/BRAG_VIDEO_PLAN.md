@@ -1,5 +1,7 @@
 # BoloLab Brag video brief
 
+**Archived for submission planning:** Ganesh decided to drop Brag and record the required YouTube demo himself. Use [DEMO_SCRIPT.md](DEMO_SCRIPT.md) as the current video plan. The existing local promo files remain for reference; no upload is claimed.
+
 **Status (2026-11-30):** Ganesh supplied a real Chrome recording. A 42.3-second local promo cut is at `../video-assets/output/bololab-brag.mp4`; `../video-assets/output/EDIT_NOTES.md` records the source moments. It was rendered with Windows MediaComposition because the Brag CLI was unavailable. Visual sample frames and video/audio tracks were checked; a full sound review and Ganesh's approval remain. No upload or submission is claimed. This short promo is separate from the required YouTube demo that must show the real app working in no more than three minutes.
 
 Ganesh then requested an animated overview of the modes followed by the real recording. The **74-second six-mode explainer** is at `../video-assets/output/bololab-six-modes-explainer.mp4`, with a scene timeline and review notes at `../video-assets/output/EXPLAINER_NOTES.md`. The six mode scenes are labelled illustrations; the final app footage is real. The current app has six modes, rather than five. The animated section uses on-screen captions and original instrumental music, with no spoken narration.
